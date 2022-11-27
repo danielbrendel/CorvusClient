@@ -1,0 +1,9 @@
+.vs
+/CorvusClient/x64
+/x64/Debug
+/x64/Release/CorvusClient.exe
+/x64/Release/CorvusClient.exp
+/x64/Release/CorvusClient.lib
+/x64/Release/CorvusClient.pdb
+/x64/Release/CorvusClient.exe.metagen
+/x64/Release/System.Data.dll

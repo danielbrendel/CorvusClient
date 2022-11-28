@@ -143,6 +143,8 @@ namespace CorvusClient {
 			this->Controls->Add(this->btnJoin);
 			this->Controls->Add(this->btnRefresh);
 			this->Controls->Add(this->listView1);
+			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->MaximizeBox = false;
 			this->Name = L"frmChannels";
 			this->Text = L"Channels";
 			this->Load += gcnew System::EventHandler(this, &frmChannels::frmChannels_Load);

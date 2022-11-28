@@ -120,30 +120,29 @@
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAF/SURBVDhPYxh6wCreignKJB3wlPGElu0ve8WWx2YOFSIeCJYJBuTuz/254umK/z5rfN6p1qsa
-        QKUggMeHhzVsdlipTLKMAFQIDsQKxbyTNyf9mHh+wv8JZ/r/p25J/atYqxgIlWZgYHdmZ1GqV1hVtbfk
-        v/UEyxOCYYJ8UCkGqVwpt9hVEd8bDlb9r9tb+T9xZdxftky2DKg0BEjlS+WkrYn8X7gj5X/RruT/lq0m
-        R/iD+XmkkiSdIhf5fi3Zk/q/YFvK/9QVMf94M3nzoNoQgN2dnV+rWulUyga//+k7A/5n7gr4b1qlcypo
-        lv3nrL2B/zN3BP3PWhPzTyRdqASqBROwebIJ6Vcpn4vdavE/dq/p/8R9pv/j9hn/D9+q+z9gnt4/8RTh
-        KqhS3IDdhV1Er0Tmkv9ekf++xwT++xzl/++7UvqfeJxQA1QJYcDuyC5uUiZzNe6W+P+oA3L/JcKE2qBS
-        xANWB1ZJxxrF63Lhwt1QIdIBlx4r+UmWjoCBAQCgoIOkyj9JWgAAAABJRU5ErkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAX9JREFUOE9j
+        GHrAKt6KCcokHfCU8YSW7S97xZbHZg4VIh4IlgkG5O7P/bni6Yr/Pmt83qnWqxpApSCAx4eHNWx2WKlM
+        sowAVAgOxArFvJM3J/2YeH7C/wln+v+nbkn9q1irGAiVZmBgd2ZnUapXWFW1t+S/9QTLE4JhgnxQKQap
+        XCm32FUR3xsOVv2v21v5P3Fl3F+2TLYMqDQESOVL5aStifxfuCPlf9Gu5P+WrSZH+IP5eaSSJJ0iF/l+
+        LdmT+r9gW8r/1BUx/3gzefOg2hCA3Z2dX6ta6VTKBr//6TsD/mfuCvhvWqVzKmiW/eesvYH/M3cE/c9a
+        E/NPJF2oBKoFE7B5sgnpVymfi91q8T92r+n/xH2m/+P2Gf8P36r7P2Ce3j/xFOEqqFLcgN2FXUSvROaS
+        /16R/77HBP77HOX/77tS+p94nFADVAlhwO7ILm5SJnM17pb4/6gDcv8lwoTaoFLEA1YHVknHGsXrcuHC
+        3VAh0gGXHiv5SZaOgIEBAKCgg6TKP0laAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAJHSURBVDhPnZDfT5JRGMf5K7S0QhOQNIYgL7xEQqtLWD/Wlg0xl0gCCpktliCYzn5tld60buqi
-        zYu2trYuuim76Idrc2y4BF60ApLGmhfSf/DtPGe9OCJu+m5n5z3nfD/f53leBSmibNLHtMoKLfrml3+J
-        7uMdLRVaNR46JBhYWriN1TtziHYeqAvhsKql8tl5DEmdEtNtTbsegrcW7+LX0iPsPH6AZDyCqGZ/1cB2
-        ZVzVWlk/50JO0EMy6fFJ38FCmivVgO/35rHzZBHlh3PYvp9AajKIKfU+CnEk1K2p9YEz2DhhR1owIysY
-        sNKj2g2gSgnWdn52CtsLM9i6dQXlmTBW/UO4adBC8nnw9bSrCn80qDlcHYHEQ1jbm5EwyrMTKFz3oXR1
-        FKXQCPIX3EiLVmQEIz4YNPWwLB7C2s6Oe1G65kc+7EPeN4ys3YGM2Yj3xs7GsCz2ODTf1Y7yZACF4Chy
-        TheyZgFJoQuxtmbQ+x9rvSiZ/vaa143iuB9f+s9zeMNigST24nmPhgIat09wasSDYiiIbxeHkbaakRJ1
-        yFpNKFgtyNkEPDNq60M4zGZPXRpE8fIYCv4AMscdeGs6hBsH9+K1+TAkmxk/bCI2+ixY6u2uDaHDO89Z
-        FCdCKASCkE46sWziM5NJGWvfU3kl6jn8s09Ezi7iqaDjITyAqie9A8iPBbA56MYboVuGeQXaKeTlESNy
-        Disktl4cNSHK7ngAGabZ/Cv9p7BsM9TAsuhMAIEyXOPhVRj4L1iWHML2hp7/kELxG5kuZjh3HvieAAAA
-        AElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAkdJREFUOE+d
+        kN9PklEYx/krtLRCE5A0hiAvvERCq0tYP9aWDTGXSAIKmS2WIJjOfm2V3rRu6qLNi7a2ti66Kbvoh2tz
+        bLgEXrQCksaaF9J/8O08Z704Im76bmfnPed8P9/neV4FKaJs0se0ygot+uaXf4nu4x0tFVo1HjokGFha
+        uI3VO3OIdh6oC+GwqqXy2XkMSZ0S021Nux6Ctxbv4tfSI+w8foBkPIKoZn/VwHZlXNVaWT/nQk7QQzLp
+        8UnfwUKaK9WA7/fmsfNkEeWHc9i+n0BqMogp9T4KcSTUran1gTPYOGFHWjAjKxiw0qPaDaBKCdZ2fnYK
+        2wsz2Lp1BeWZMFb9Q7hp0ELyefD1tKsKfzSoOVwdgcRDWNubkTDKsxMoXPehdHUUpdAI8hfcSItWZAQj
+        Phg09bAsHsLazo57UbrmRz7sQ943jKzdgYzZiPfGzsawLPY4NN/VjvJkAIXgKHJOF7JmAUmhC7G2ZtD7
+        H2u9KJn+9prXjeK4H1/6z3N4w2KBJPbieY+GAhq3T3BqxINiKIhvF4eRtpqREnXIWk0oWC3I2QQ8M2rr
+        QzjMZk9dGkTx8hgK/gAyxx14azqEGwf34rX5MCSbGT9sIjb6LFjq7a4NocM7z1kUJ0IoBIKQTjqxbOIz
+        k0kZa99TeSXqOfyzT0TOLuKpoOMhPICqJ70DyI8FsDnoxhuhW4Z5Bdop5OURI3IOKyS2Xhw1IcrueAAZ
+        ptn8K/2nsGwz1MCy6EwAgTJc4+FVGPgvWJYcwvaGnv+QQvEbmS5mOHce+J4AAAAASUVORK5CYII=
 </value>
   </data>
 </root>

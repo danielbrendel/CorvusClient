@@ -137,6 +137,8 @@ namespace CorvusClient {
 			this->Controls->Add(this->btnCancel);
 			this->Controls->Add(this->btnConnect);
 			this->Controls->Add(this->groupBox1);
+			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->MaximizeBox = false;
 			this->Name = L"frmConnect";
 			this->Text = L"Connect to server";
 			this->Load += gcnew System::EventHandler(this, &frmConnect::frmConnect_Load);

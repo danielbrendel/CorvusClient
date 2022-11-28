@@ -8,6 +8,7 @@
 #include "frmChannels.h"
 #include "frmSettings.h"
 #include "frmConnect.h"
+#include "frmInputBox.h"
 
 #pragma pack(push, 1)
 struct login_s {
@@ -38,6 +39,16 @@ struct chanmsg_s {
 	unsigned char id;
 	char szChannel[250];
 	char szMessage[250];
+};
+
+struct auth_s {
+	unsigned char id;
+	char szPassword[250];
+};
+
+struct kickorban_s {
+	unsigned char id;
+	char szUsername[250];
 };
 #pragma pack(pop)
 
@@ -98,6 +109,7 @@ namespace CorvusClient {
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton10;
 	private: System::Windows::Forms::ToolStripSeparator^ toolStripSeparator3;
 	private: System::Windows::Forms::Timer^ tmrListen;
+	private: System::Windows::Forms::Timer^ tmrPing;
 	private: System::ComponentModel::IContainer^ components;
 
 	private:
@@ -135,6 +147,7 @@ namespace CorvusClient {
 			this->txtMessage = (gcnew System::Windows::Forms::TextBox());
 			this->lbUsers = (gcnew System::Windows::Forms::ListBox());
 			this->tmrListen = (gcnew System::Windows::Forms::Timer(this->components));
+			this->tmrPing = (gcnew System::Windows::Forms::Timer(this->components));
 			this->toolStrip1->SuspendLayout();
 			this->statusStrip1->SuspendLayout();
 			this->SuspendLayout();
@@ -213,6 +226,7 @@ namespace CorvusClient {
 			this->toolStripButton4->Name = L"toolStripButton4";
 			this->toolStripButton4->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton4->Text = L"Auth";
+			this->toolStripButton4->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton4_Click);
 			// 
 			// toolStripButton5
 			// 
@@ -223,6 +237,7 @@ namespace CorvusClient {
 			this->toolStripButton5->Name = L"toolStripButton5";
 			this->toolStripButton5->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton5->Text = L"Kick user";
+			this->toolStripButton5->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton5_Click);
 			// 
 			// toolStripButton6
 			// 
@@ -233,6 +248,7 @@ namespace CorvusClient {
 			this->toolStripButton6->Name = L"toolStripButton6";
 			this->toolStripButton6->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton6->Text = L"Ban user";
+			this->toolStripButton6->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton6_Click);
 			// 
 			// toolStripSeparator2
 			// 
@@ -311,6 +327,7 @@ namespace CorvusClient {
 			// 
 			this->lbUsers->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
+			this->lbUsers->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lbUsers->FormattingEnabled = true;
 			this->lbUsers->ItemHeight = 18;
 			this->lbUsers->Location = System::Drawing::Point(822, 60);
@@ -324,6 +341,11 @@ namespace CorvusClient {
 			this->tmrListen->Interval = 350;
 			this->tmrListen->Tick += gcnew System::EventHandler(this, &frmMain::tmrListen_Tick);
 			// 
+			// tmrPing
+			// 
+			this->tmrPing->Interval = 1000;
+			this->tmrPing->Tick += gcnew System::EventHandler(this, &frmMain::tmrPing_Tick);
+			// 
 			// frmMain
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -334,6 +356,8 @@ namespace CorvusClient {
 			this->Controls->Add(this->statusStrip1);
 			this->Controls->Add(this->rtbChat);
 			this->Controls->Add(this->toolStrip1);
+			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->MaximizeBox = false;
 			this->Name = L"frmMain";
 			this->Text = L"CorvusClient";
 			this->Load += gcnew System::EventHandler(this, &frmMain::frmMain_Load);
@@ -354,6 +378,8 @@ namespace CorvusClient {
 	private: System::String^ szClantag = "";
 	private: System::String^ szDefaultChan = "#Lobby";
 	private: System::String^ szCurrentChan = "";
+	private: bool bIsAdmin = false;
+	private: int iPingCounter = 0;
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -387,8 +413,6 @@ namespace CorvusClient {
 		this->toolStripButton2->Enabled = true;
 		this->toolStripButton3->Enabled = true;
 		this->toolStripButton4->Enabled = true;
-		this->toolStripButton5->Enabled = true;
-		this->toolStripButton6->Enabled = true;
 
 		return true;
 	}
@@ -404,15 +428,26 @@ namespace CorvusClient {
 			this->tcpClient = nullptr;
 		}
 
+		this->tmrPing->Enabled = false;
+
 		this->toolStripButton2->Enabled = false;
 		this->toolStripButton3->Enabled = false;
 		this->toolStripButton4->Enabled = false;
 		this->toolStripButton5->Enabled = false;
 		this->toolStripButton6->Enabled = false;
 
+		this->lbUsers->Items->Clear();
+
 		this->lblConnection->Text = "Disconnected";
 
 		this->WriteToChat("Disconnected from server", Color::Black);
+	}
+
+	private: System::Void OnAdminAuth() {
+		this->bIsAdmin = true;
+
+		this->toolStripButton5->Enabled = true;
+		this->toolStripButton6->Enabled = true;
 	}
 
 	private: System::Void WriteToChat(System::String^ szText, Color color) {
@@ -444,7 +479,7 @@ namespace CorvusClient {
 	}
 	private: System::Void toolStripButton9_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmConnect^ connect = gcnew frmConnect();
-		
+
 		if (connect->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 			if (this->ConnectTo(connect->RemoteHost)) {
 				this->lblConnection->Text = "Connected to: " + connect->RemoteHost;
@@ -490,7 +525,7 @@ namespace CorvusClient {
 			}
 
 			this->WriteToChat("Message ID: " + data[0].ToString(), Color::Black);
-			
+
 			if (data[0] == 0x01) {
 				marshal_context^ context = gcnew marshal_context();
 				char* cp;
@@ -499,7 +534,7 @@ namespace CorvusClient {
 				memset(&login, 0x00, sizeof(login));
 				login.id = 0x01;
 
-				const char *cp1 = context->marshal_as<const char*>(this->szUsername);
+				const char* cp1 = context->marshal_as<const char*>(this->szUsername);
 				strcpy_s(login.szName, cp1);
 
 				const char* cp2 = context->marshal_as<const char*>(this->szClantag);
@@ -525,8 +560,12 @@ namespace CorvusClient {
 					this->WriteToChat("Failed to login to server", Color::Red);
 					this->Disconnect();
 				}
+				else if ((e1 == 11) && (e2 == 0)) {
+					this->OnAdminAuth();
+					this->WriteToChat("You are now recognized as admin", Color::FromArgb(0, 125, 250));
+				}
 
-				this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **", Color::Yellow);
+				this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **", Color::FromArgb(0, 125, 250));
 			}
 			else if (data[0] == 0x03) {
 				pong_s pong;
@@ -539,6 +578,8 @@ namespace CorvusClient {
 				memcpy_s(pinPtrArray, sizeof(pong_s), &pong, sizeof(pong_s));
 
 				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+				this->iPingCounter = 0;
 			}
 			else if (data[0] == 0x06) {
 				pin_ptr<System::Byte> pinPtrArray = &data[1];
@@ -570,6 +611,8 @@ namespace CorvusClient {
 				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
 
 				this->szCurrentChan = this->szDefaultChan;
+
+				this->tmrPing->Enabled = true;
 
 				delete[] ptr;
 			}
@@ -684,6 +727,81 @@ namespace CorvusClient {
 			this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
 
 			this->txtMessage->Text = "";
+		}
+	}
+	private: System::Void toolStripButton4_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmInputBox^ inputBox = gcnew frmInputBox();
+		inputBox->Text = "Enter Password";
+		if (inputBox->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			auth_s auth;
+			memset(&auth, 0x00, sizeof(auth));
+			auth.id = 0x0E;
+
+			marshal_context^ context = gcnew marshal_context();
+
+			const char* cp1 = context->marshal_as<const char*>(inputBox->InputText);
+			strcpy_s(auth.szPassword, cp1);
+
+			array<Byte>^ ar = gcnew array<Byte>(sizeof(auth));
+			pin_ptr<System::Byte> pinPtrArray2 = &ar[0];
+			memcpy_s(pinPtrArray2, sizeof(auth), &auth, sizeof(auth));
+
+			this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+		}
+	}
+	private: System::Void toolStripButton5_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmInputBox^ inputBox = gcnew frmInputBox();
+		inputBox->Text = "Enter Name of User to kick";
+		if (inputBox->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			kickorban_s kickorban;
+			memset(&kickorban, 0x00, sizeof(kickorban));
+			kickorban.id = 0x0F;
+
+			marshal_context^ context = gcnew marshal_context();
+
+			const char* cp1 = context->marshal_as<const char*>(inputBox->InputText);
+			strcpy_s(kickorban.szUsername, cp1);
+
+			array<Byte>^ ar = gcnew array<Byte>(sizeof(kickorban));
+			pin_ptr<System::Byte> pinPtrArray2 = &ar[0];
+			memcpy_s(pinPtrArray2, sizeof(kickorban), &kickorban, sizeof(kickorban));
+
+			this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+		}
+	}
+	private: System::Void toolStripButton6_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmInputBox^ inputBox = gcnew frmInputBox();
+		inputBox->Text = "Enter Name of User to ban";
+		if (inputBox->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			kickorban_s kickorban;
+			memset(&kickorban, 0x00, sizeof(kickorban));
+			kickorban.id = 0x10;
+
+			marshal_context^ context = gcnew marshal_context();
+
+			const char* cp1 = context->marshal_as<const char*>(inputBox->InputText);
+			strcpy_s(kickorban.szUsername, cp1);
+
+			array<Byte>^ ar = gcnew array<Byte>(sizeof(kickorban));
+			pin_ptr<System::Byte> pinPtrArray2 = &ar[0];
+			memcpy_s(pinPtrArray2, sizeof(kickorban), &kickorban, sizeof(kickorban));
+
+			this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+		}
+	}
+	private: System::Void tmrPing_Tick(System::Object^ sender, System::EventArgs^ e) {
+		if (this->tcpClient == nullptr) {
+			return;
+		}
+
+		if (!this->tcpClient->Connected) {
+			return;
+		}
+
+		this->iPingCounter++;
+		if (this->iPingCounter >= 10) {
+			this->WriteToChat("Connection to server timed out", Color::Red);
+			this->Disconnect();
 		}
 	}
 };

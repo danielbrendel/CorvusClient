@@ -153,7 +153,14 @@ namespace CorvusClient {
 	public: System::String^ RemoteHost = "";
 	public: System::String^ LoginPassword = "";
 
+	public: System::Void SetHost(System::String^ szHost) {
+		this->txtHost->Text = szHost;
+	}
+
 	private: System::Void frmConnect_Load(System::Object^ sender, System::EventArgs^ e) {
+		this->txtHost->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmConnect::txtHost_OnKeyPress);
+		this->txtPassword->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmConnect::txtPassword_OnKeyPress);
+
 		this->CenterToScreen();
 	}
 	private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -167,6 +174,16 @@ namespace CorvusClient {
 		this->LoginPassword = this->txtPassword->Text;
 		this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		this->Close();
+	}
+	private: System::Void txtHost_OnKeyPress(System::Object^ sender, KeyPressEventArgs^ e) {
+		if (e->KeyChar == (char)13) {
+			this->btnConnect->PerformClick();
+		}
+	}
+	private: System::Void txtPassword_OnKeyPress(System::Object^ sender, KeyPressEventArgs^ e) {
+		if (e->KeyChar == (char)13) {
+			this->btnConnect->PerformClick();
+		}
 	}
 };
 }

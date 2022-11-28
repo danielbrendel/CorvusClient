@@ -40,4 +40,15 @@ struct kickorban_s {
 	unsigned char id;
 	char szUsername[250];
 };
+
+struct whois_s {
+	unsigned char id;
+	char szUsername[250];
+};
+
+struct privmsg_s {
+	unsigned char id;
+	char szUsername[250];
+	char szMessage[250];
+};
 #pragma pack(pop)

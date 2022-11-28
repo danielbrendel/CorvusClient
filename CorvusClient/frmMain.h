@@ -17,6 +17,28 @@ struct login_s {
 	char szClient[250];
 	char szPassword[250];
 };
+
+struct pong_s {
+	unsigned char id;
+	unsigned char pong;
+};
+
+struct chanjoin_s {
+	unsigned char id;
+	char szName[250];
+	char szPassword[250];
+};
+
+struct chanusers_s {
+	unsigned char id;
+	char szName[250];
+};
+
+struct chanmsg_s {
+	unsigned char id;
+	char szChannel[250];
+	char szMessage[250];
+};
 #pragma pack(pop)
 
 namespace CorvusClient {
@@ -164,6 +186,7 @@ namespace CorvusClient {
 			this->toolStripButton2->Name = L"toolStripButton2";
 			this->toolStripButton2->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton2->Text = L"Disconnect";
+			this->toolStripButton2->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton2_Click);
 			// 
 			// toolStripSeparator1
 			// 
@@ -251,9 +274,11 @@ namespace CorvusClient {
 			// 
 			// rtbChat
 			// 
+			this->rtbChat->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
 			this->rtbChat->Location = System::Drawing::Point(0, 60);
 			this->rtbChat->Name = L"rtbChat";
-			this->rtbChat->Size = System::Drawing::Size(826, 360);
+			this->rtbChat->Size = System::Drawing::Size(826, 394);
 			this->rtbChat->TabIndex = 1;
 			this->rtbChat->Text = L"";
 			// 
@@ -274,18 +299,23 @@ namespace CorvusClient {
 			// 
 			// txtMessage
 			// 
-			this->txtMessage->Location = System::Drawing::Point(0, 419);
+			this->txtMessage->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->txtMessage->Location = System::Drawing::Point(0, 453);
 			this->txtMessage->Multiline = true;
 			this->txtMessage->Name = L"txtMessage";
-			this->txtMessage->Size = System::Drawing::Size(826, 61);
+			this->txtMessage->Size = System::Drawing::Size(826, 27);
 			this->txtMessage->TabIndex = 3;
 			// 
 			// lbUsers
 			// 
+			this->lbUsers->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
 			this->lbUsers->FormattingEnabled = true;
+			this->lbUsers->ItemHeight = 18;
 			this->lbUsers->Location = System::Drawing::Point(822, 60);
 			this->lbUsers->Name = L"lbUsers";
-			this->lbUsers->Size = System::Drawing::Size(151, 420);
+			this->lbUsers->Size = System::Drawing::Size(151, 418);
 			this->lbUsers->TabIndex = 4;
 			// 
 			// tmrListen
@@ -322,6 +352,8 @@ namespace CorvusClient {
 	private: System::String^ szLoginPassword = "";
 	private: System::String^ szUsername = "User";
 	private: System::String^ szClantag = "";
+	private: System::String^ szDefaultChan = "#Lobby";
+	private: System::String^ szCurrentChan = "";
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -352,14 +384,50 @@ namespace CorvusClient {
 			return false;
 		}
 
+		this->toolStripButton2->Enabled = true;
+		this->toolStripButton3->Enabled = true;
+		this->toolStripButton4->Enabled = true;
+		this->toolStripButton5->Enabled = true;
+		this->toolStripButton6->Enabled = true;
+
 		return true;
 	}
 
-	private: System::Void WriteToChat(System::String^ szText) {
-		this->rtbChat->Text += szText + "\n";
+	private: System::Void Disconnect() {
+		if (this->tcpClient == nullptr) {
+			return;
+		}
+
+		if (this->tcpClient->Connected) {
+			this->tcpClient->Close();
+			delete this->tcpClient;
+			this->tcpClient = nullptr;
+		}
+
+		this->toolStripButton2->Enabled = false;
+		this->toolStripButton3->Enabled = false;
+		this->toolStripButton4->Enabled = false;
+		this->toolStripButton5->Enabled = false;
+		this->toolStripButton6->Enabled = false;
+
+		this->lblConnection->Text = "Disconnected";
+
+		this->WriteToChat("Disconnected from server", Color::Black);
+	}
+
+	private: System::Void WriteToChat(System::String^ szText, Color color) {
+		this->rtbChat->SelectionStart = this->rtbChat->TextLength;
+		this->rtbChat->SelectionLength = 0;
+		this->rtbChat->SelectionColor = color;
+		this->rtbChat->AppendText(szText + Environment::NewLine);
+		this->rtbChat->SelectionColor = this->rtbChat->ForeColor;
+		this->rtbChat->SelectionStart = this->rtbChat->Text->Length;
+		this->rtbChat->ScrollToCaret();
 	}
 
 	private: System::Void frmMain_Load(System::Object^ sender, System::EventArgs^ e) {
+		this->txtMessage->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmMain::txtMessage_OnKeyPress);
+
 		this->CenterToScreen();
 	}
 	private: System::Void toolStripButton1_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -379,11 +447,11 @@ namespace CorvusClient {
 		
 		if (connect->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 			if (this->ConnectTo(connect->RemoteHost)) {
-				lblConnection->Text = "Connected to: " + connect->RemoteHost;
+				this->lblConnection->Text = "Connected to: " + connect->RemoteHost;
 				this->szLoginPassword = connect->LoginPassword;
 			}
 			else {
-				lblConnection->Text = "Failed to connect to " + connect->RemoteHost + " (Error " + this->iLastErrorCode.ToString() + ")";
+				this->lblConnection->Text = "Failed to connect to " + connect->RemoteHost + " (Error " + this->iLastErrorCode.ToString() + ")";
 			}
 		}
 	}
@@ -401,12 +469,9 @@ namespace CorvusClient {
 		}
 
 		if (this->tcpClient->GetStream()->DataAvailable) {
-			this->WriteToChat("Data available!");
-
 			array<Byte>^ data = gcnew array<Byte>(8192);
 
-
-			array<Byte>^ incoming = gcnew array<Byte>(1024);
+			array<Byte>^ incoming = gcnew array<Byte>(2048);
 
 			int iDestIndex = 0;
 			int iDataRead = this->tcpClient->GetStream()->Read(incoming, 0, incoming->Length);
@@ -424,11 +489,9 @@ namespace CorvusClient {
 				}
 			}
 
-			this->WriteToChat("Message ID: " + data[0].ToString());
+			this->WriteToChat("Message ID: " + data[0].ToString(), Color::Black);
 			
 			if (data[0] == 0x01) {
-				this->WriteToChat("Login challenge received");
-
 				marshal_context^ context = gcnew marshal_context();
 				char* cp;
 
@@ -458,8 +521,169 @@ namespace CorvusClient {
 				Int16 e1 = BitConverter::ToInt16(data, 1);
 				Int16 e2 = BitConverter::ToInt16(data, 3);
 
-				this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **");
+				if ((e1 == 0) && (e2 != 0)) {
+					this->WriteToChat("Failed to login to server", Color::Red);
+					this->Disconnect();
+				}
+
+				this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **", Color::Yellow);
 			}
+			else if (data[0] == 0x03) {
+				pong_s pong;
+				memset(&pong, 0x00, sizeof(pong));
+				pong.id = 0x03;
+				pong.pong = data[1];
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(pong_s));
+				pin_ptr<System::Byte> pinPtrArray = &ar[0];
+				memcpy_s(pinPtrArray, sizeof(pong_s), &pong, sizeof(pong_s));
+
+				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+			}
+			else if (data[0] == 0x06) {
+				pin_ptr<System::Byte> pinPtrArray = &data[1];
+				
+				char* ptr = new char[iDataRead - 1];
+				memset(ptr, 0x00, iDataRead - 1);
+				memcpy_s(ptr, iDataRead - 1, pinPtrArray, iDataRead - 1);
+
+				System::String^ szMotd = gcnew System::String(ptr);
+
+				this->WriteToChat(szMotd, Color::Gray);
+
+				chanjoin_s joinchan;
+				memset(&joinchan, 0x00, sizeof(joinchan));
+				joinchan.id = 0x09;
+
+				marshal_context^ context = gcnew marshal_context();
+
+				const char* cp1 = context->marshal_as<const char*>(this->szDefaultChan);
+				strcpy_s(joinchan.szName, cp1);
+
+				const char* cp2 = context->marshal_as<const char*>(gcnew String("#0"));
+				strcpy_s(joinchan.szPassword, cp2);
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(joinchan));
+				pin_ptr<System::Byte> pinPtrArray2 = &ar[0];
+				memcpy_s(pinPtrArray2, sizeof(joinchan), &joinchan, sizeof(joinchan));
+
+				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+				this->szCurrentChan = this->szDefaultChan;
+
+				delete[] ptr;
+			}
+			else if (data[0] == 0x10) {
+				chanusers_s chanusers;
+				memset(&chanusers, 0x00, sizeof(chanusers));
+				chanusers.id = 0x0D;
+
+				marshal_context^ context = gcnew marshal_context();
+
+				const char* cp1 = context->marshal_as<const char*>(this->szCurrentChan);
+				strcpy_s(chanusers.szName, cp1);
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(chanusers));
+				pin_ptr<System::Byte> pinPtrArray2 = &ar[0];
+				memcpy_s(pinPtrArray2, sizeof(chanusers), &chanusers, sizeof(chanusers));
+
+				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+			}
+			else if (data[0] == 0x09) {
+				pin_ptr<System::Byte> pinPtrArray = &data[1];
+
+				char ptr1[250];
+				memset(ptr1, 0x00, sizeof(ptr1));
+				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
+
+				pinPtrArray = &data[251];
+
+				char ptr2[1024];
+				memset(ptr2, 0x00, sizeof(ptr2));
+				memcpy_s(ptr2, sizeof(ptr2), pinPtrArray, sizeof(ptr2));
+
+				System::String^ szChanName = gcnew System::String(ptr1);
+				System::String^ szUsers = gcnew System::String(ptr2);
+
+				if (szChanName == this->szCurrentChan) {
+					array<System::String^>^ aNames = szUsers->Split(0x04);
+
+					this->lbUsers->Items->Clear();
+					for each (auto var in aNames)
+					{
+						this->lbUsers->Items->Add(var);
+					}
+				}
+			}
+			else if (data[0] == 0x0D) {
+				pin_ptr<System::Byte> pinPtrArray = &data[1];
+
+				char ptr1[250];
+				memset(ptr1, 0x00, sizeof(ptr1));
+				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
+
+				pinPtrArray = &data[251];
+
+				char ptr2[250];
+				memset(ptr2, 0x00, sizeof(ptr2));
+				memcpy_s(ptr2, sizeof(ptr2), pinPtrArray, sizeof(ptr2));
+
+				pinPtrArray = &data[501];
+
+				char ptr3[250];
+				memset(ptr3, 0x00, sizeof(ptr3));
+				memcpy_s(ptr3, sizeof(ptr3), pinPtrArray, sizeof(ptr3));
+
+				System::String^ szSender = gcnew System::String(ptr1);
+				System::String^ szChannel = gcnew System::String(ptr2);
+				System::String^ szMessage = gcnew System::String(ptr3);
+
+				if (szChannel == this->szCurrentChan) {
+					this->WriteToChat("(" + szSender + ") " + szMessage, Color::Green);
+				}
+			}
+			else if (data[0] == 0x11) {
+				chanusers_s chanusers;
+				memset(&chanusers, 0x00, sizeof(chanusers));
+				chanusers.id = 0x0D;
+
+				marshal_context^ context = gcnew marshal_context();
+
+				const char* cp1 = context->marshal_as<const char*>(this->szCurrentChan);
+				strcpy_s(chanusers.szName, cp1);
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(chanusers));
+				pin_ptr<System::Byte> pinPtrArray2 = &ar[0];
+				memcpy_s(pinPtrArray2, sizeof(chanusers), &chanusers, sizeof(chanusers));
+
+				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+			}
+		}
+	}
+	private: System::Void toolStripButton2_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Disconnect();
+	}
+	private: System::Void txtMessage_OnKeyPress(System::Object^ sender, KeyPressEventArgs^ e) {
+		if (e->KeyChar == (char)13) {
+			chanmsg_s chanmsg;
+			memset(&chanmsg, 0x00, sizeof(chanmsg));
+			chanmsg.id = 0x07;
+
+			marshal_context^ context = gcnew marshal_context();
+
+			const char* cp1 = context->marshal_as<const char*>(this->szCurrentChan);
+			strcpy_s(chanmsg.szChannel, cp1);
+
+			const char* cp2 = context->marshal_as<const char*>(this->txtMessage->Text);
+			strcpy_s(chanmsg.szMessage, cp2);
+
+			array<Byte>^ ar = gcnew array<Byte>(sizeof(chanmsg));
+			pin_ptr<System::Byte> pinPtrArray2 = &ar[0];
+			memcpy_s(pinPtrArray2, sizeof(chanmsg), &chanmsg, sizeof(chanmsg));
+
+			this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+			this->txtMessage->Text = "";
 		}
 	}
 };

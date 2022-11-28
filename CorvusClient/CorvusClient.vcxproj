@@ -56,8 +56,12 @@
     <ClInclude Include="frmSettings.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="structs.h" />
   </ItemGroup>
   <ItemGroup>
+	<EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmChannels.resx">
       <DependentUpon>frmChannels.h</DependentUpon>
     </EmbeddedResource>
@@ -66,9 +70,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInputBox.resx">
       <DependentUpon>frmInputBox.h</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmMain.resx">
-      <DependentUpon>frmMain.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmPrivChat.resx">
       <DependentUpon>frmPrivChat.h</DependentUpon>

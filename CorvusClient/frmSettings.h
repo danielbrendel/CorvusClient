@@ -325,6 +325,8 @@ namespace CorvusClient {
 			writer->WriteLine("msaddr " + this->txtMSAddress->Text);
 			writer->WriteLine("msport " + this->txtMSPort->Text);
 
+			writer->Close();
+
 			return true;
 		}
 		catch (Exception^ e) {
@@ -363,6 +365,8 @@ namespace CorvusClient {
 					this->txtMSPort->Text = aSplit[1];
 				}
 			}
+
+			reader->Close();
 
 			return true;
 		}

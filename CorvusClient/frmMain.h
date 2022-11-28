@@ -62,6 +62,7 @@ namespace CorvusClient {
 	using namespace System::Drawing;
 	using namespace System::Net::Sockets;
 	using namespace msclr::interop;
+	using namespace System::IO;
 
 	/// <summary>
 	/// Zusammenfassung für frmMain
@@ -99,7 +100,7 @@ namespace CorvusClient {
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton6;
 	private: System::Windows::Forms::ToolStripSeparator^ toolStripSeparator2;
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton7;
-	private: System::Windows::Forms::ToolStripButton^ toolStripButton8;
+
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton9;
 	private: System::Windows::Forms::RichTextBox^ rtbChat;
 	private: System::Windows::Forms::StatusStrip^ statusStrip1;
@@ -140,7 +141,6 @@ namespace CorvusClient {
 			this->toolStripButton10 = (gcnew System::Windows::Forms::ToolStripButton());
 			this->toolStripSeparator3 = (gcnew System::Windows::Forms::ToolStripSeparator());
 			this->toolStripButton7 = (gcnew System::Windows::Forms::ToolStripButton());
-			this->toolStripButton8 = (gcnew System::Windows::Forms::ToolStripButton());
 			this->rtbChat = (gcnew System::Windows::Forms::RichTextBox());
 			this->statusStrip1 = (gcnew System::Windows::Forms::StatusStrip());
 			this->lblConnection = (gcnew System::Windows::Forms::ToolStripStatusLabel());
@@ -156,11 +156,10 @@ namespace CorvusClient {
 			// 
 			this->toolStrip1->AutoSize = false;
 			this->toolStrip1->ImageScalingSize = System::Drawing::Size(32, 32);
-			this->toolStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(13) {
+			this->toolStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(12) {
 				this->toolStripButton1,
 					this->toolStripButton9, this->toolStripButton2, this->toolStripSeparator1, this->toolStripButton3, this->toolStripButton4, this->toolStripButton5,
-					this->toolStripButton6, this->toolStripSeparator2, this->toolStripButton10, this->toolStripSeparator3, this->toolStripButton7,
-					this->toolStripButton8
+					this->toolStripButton6, this->toolStripSeparator2, this->toolStripButton10, this->toolStripSeparator3, this->toolStripButton7
 			});
 			this->toolStrip1->LayoutStyle = System::Windows::Forms::ToolStripLayoutStyle::HorizontalStackWithOverflow;
 			this->toolStrip1->Location = System::Drawing::Point(0, 0);
@@ -278,15 +277,7 @@ namespace CorvusClient {
 			this->toolStripButton7->Name = L"toolStripButton7";
 			this->toolStripButton7->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton7->Text = L"About";
-			// 
-			// toolStripButton8
-			// 
-			this->toolStripButton8->DisplayStyle = System::Windows::Forms::ToolStripItemDisplayStyle::Image;
-			this->toolStripButton8->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton8.Image")));
-			this->toolStripButton8->ImageTransparentColor = System::Drawing::Color::Magenta;
-			this->toolStripButton8->Name = L"toolStripButton8";
-			this->toolStripButton8->Size = System::Drawing::Size(36, 54);
-			this->toolStripButton8->Text = L"Web";
+			this->toolStripButton7->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton7_Click);
 			// 
 			// rtbChat
 			// 
@@ -376,10 +367,15 @@ namespace CorvusClient {
 	private: System::String^ szLoginPassword = "";
 	private: System::String^ szUsername = "User";
 	private: System::String^ szClantag = "";
+	private: System::String^ szLocation = "";
 	private: System::String^ szDefaultChan = "#Lobby";
 	private: System::String^ szCurrentChan = "";
 	private: bool bIsAdmin = false;
 	private: int iPingCounter = 0;
+	private: System::String^ szMasterAddr;
+	private: System::String^ szMasterPort;
+	private: bool bReconnectLast;
+	private: System::String^ szLastServer;
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -409,6 +405,8 @@ namespace CorvusClient {
 			
 			return false;
 		}
+
+		this->szLastServer = szAddress;
 
 		this->toolStripButton2->Enabled = true;
 		this->toolStripButton3->Enabled = true;
@@ -460,10 +458,83 @@ namespace CorvusClient {
 		this->rtbChat->ScrollToCaret();
 	}
 
+	private: bool LoadSettings() {
+		try {
+			StreamReader^ reader = gcnew StreamReader(Directory::GetCurrentDirectory() + "\\settings.conf");
+
+			String^ szLine = "";
+
+			while ((szLine = reader->ReadLine()) != nullptr) {
+				array<String^>^ aSplit = szLine->Split(' ');
+
+				if (aSplit[0] == "username") {
+					this->szUsername = aSplit[1];
+				}
+				else if (aSplit[0] == "clantag") {
+					this->szClantag = aSplit[1];
+				}
+				else if (aSplit[0] == "location") {
+					this->szLocation = aSplit[1];
+				}
+				else if (aSplit[0] == "defchan") {
+					this->szDefaultChan = aSplit[1];
+				}
+				else if (aSplit[0] == "reconlast") {
+					this->bReconnectLast = (aSplit[1] != "0");
+				}
+				else if (aSplit[0] == "msaddr") {
+					this->szMasterAddr = aSplit[1];
+				}
+				else if (aSplit[0] == "msport") {
+					this->szMasterPort = aSplit[1];
+				}
+			}
+
+			return true;
+		}
+		catch (Exception^ e) {
+			return false;
+		}
+	}
+
+	private: bool LoadLastServ() {
+		try {
+			this->szLastServer = File::ReadAllText(Directory::GetCurrentDirectory() + "\\lastserv.conf");
+
+			return true;
+		}
+		catch (Exception^ e) {
+			return false;
+		}
+	}
+
+	private: bool SaveLastServ() {
+		try {
+			File::WriteAllText(Directory::GetCurrentDirectory() + "\\lastserv.conf", this->szLastServer);
+
+			return true;
+		}
+		catch (Exception^ e) {
+			return false;
+		}
+	}
+
 	private: System::Void frmMain_Load(System::Object^ sender, System::EventArgs^ e) {
+		this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &CorvusClient::frmMain::OnFormClosing);
+		this->Shown += gcnew EventHandler(this, &CorvusClient::frmMain::OnFormShown);
 		this->txtMessage->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmMain::txtMessage_OnKeyPress);
 
 		this->CenterToScreen();
+		this->LoadSettings();
+		this->LoadLastServ();
+	}
+	private: System::Void OnFormShown(System::Object^ sender, System::EventArgs^ e) {
+		if (this->bReconnectLast) {
+			this->ConnectTo(this->szLastServer);
+		}
+	}
+	private: System::Void CorvusClient::frmMain::OnFormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
+		this->SaveLastServ();
 	}
 	private: System::Void toolStripButton1_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmServers^ serverBrowser = gcnew frmServers();
@@ -475,7 +546,9 @@ namespace CorvusClient {
 	}
 	private: System::Void toolStripButton10_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmSettings^ settings = gcnew frmSettings();
-		settings->ShowDialog();
+		if (settings->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			this->LoadSettings();
+		}
 	}
 	private: System::Void toolStripButton9_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmConnect^ connect = gcnew frmConnect();
@@ -803,6 +876,9 @@ namespace CorvusClient {
 			this->WriteToChat("Connection to server timed out", Color::Red);
 			this->Disconnect();
 		}
+	}
+	private: System::Void toolStripButton7_Click(System::Object^ sender, System::EventArgs^ e) {
+		MessageBox::Show("CorvusClient v0.1 by Daniel Brendel\nA test client for CorvusChat", "About", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 };
 }

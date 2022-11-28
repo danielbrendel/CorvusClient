@@ -8,6 +8,7 @@ namespace CorvusClient {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace System::IO;
 
 	/// <summary>
 	/// Zusammenfassung für frmSettings
@@ -41,18 +42,25 @@ namespace CorvusClient {
 	private: System::Windows::Forms::Button^ btnSave;
 	private: System::Windows::Forms::Button^ btnClose;
 	private: System::Windows::Forms::GroupBox^ groupBox3;
-	private: System::Windows::Forms::TextBox^ textBox3;
+	private: System::Windows::Forms::TextBox^ txtLocation;
+
 	private: System::Windows::Forms::GroupBox^ groupBox2;
-	private: System::Windows::Forms::TextBox^ textBox2;
+	private: System::Windows::Forms::TextBox^ txtClantag;
+
 	private: System::Windows::Forms::GroupBox^ groupBox1;
-	private: System::Windows::Forms::TextBox^ textBox1;
+	private: System::Windows::Forms::TextBox^ txtUsername;
+
 	private: System::Windows::Forms::GroupBox^ groupBox5;
-	private: System::Windows::Forms::TextBox^ textBox5;
+	private: System::Windows::Forms::TextBox^ txtMSPort;
+
 	private: System::Windows::Forms::GroupBox^ groupBox4;
-	private: System::Windows::Forms::TextBox^ textBox4;
-	private: System::Windows::Forms::CheckBox^ checkBox1;
+	private: System::Windows::Forms::TextBox^ txtMSAddress;
+
+	private: System::Windows::Forms::CheckBox^ cbConnectLast;
+
 	private: System::Windows::Forms::GroupBox^ groupBox6;
-	private: System::Windows::Forms::TextBox^ textBox6;
+	private: System::Windows::Forms::TextBox^ txtDefaultChan;
+
 
 
 
@@ -72,31 +80,31 @@ namespace CorvusClient {
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmSettings::typeid));
 			this->tabControl1 = (gcnew System::Windows::Forms::TabControl());
 			this->tabPage1 = (gcnew System::Windows::Forms::TabPage());
-			this->checkBox1 = (gcnew System::Windows::Forms::CheckBox());
+			this->groupBox6 = (gcnew System::Windows::Forms::GroupBox());
+			this->txtDefaultChan = (gcnew System::Windows::Forms::TextBox());
+			this->cbConnectLast = (gcnew System::Windows::Forms::CheckBox());
 			this->groupBox3 = (gcnew System::Windows::Forms::GroupBox());
-			this->textBox3 = (gcnew System::Windows::Forms::TextBox());
+			this->txtLocation = (gcnew System::Windows::Forms::TextBox());
 			this->groupBox2 = (gcnew System::Windows::Forms::GroupBox());
-			this->textBox2 = (gcnew System::Windows::Forms::TextBox());
+			this->txtClantag = (gcnew System::Windows::Forms::TextBox());
 			this->groupBox1 = (gcnew System::Windows::Forms::GroupBox());
-			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
+			this->txtUsername = (gcnew System::Windows::Forms::TextBox());
 			this->tabPage2 = (gcnew System::Windows::Forms::TabPage());
 			this->groupBox5 = (gcnew System::Windows::Forms::GroupBox());
-			this->textBox5 = (gcnew System::Windows::Forms::TextBox());
+			this->txtMSPort = (gcnew System::Windows::Forms::TextBox());
 			this->groupBox4 = (gcnew System::Windows::Forms::GroupBox());
-			this->textBox4 = (gcnew System::Windows::Forms::TextBox());
+			this->txtMSAddress = (gcnew System::Windows::Forms::TextBox());
 			this->btnSave = (gcnew System::Windows::Forms::Button());
 			this->btnClose = (gcnew System::Windows::Forms::Button());
-			this->groupBox6 = (gcnew System::Windows::Forms::GroupBox());
-			this->textBox6 = (gcnew System::Windows::Forms::TextBox());
 			this->tabControl1->SuspendLayout();
 			this->tabPage1->SuspendLayout();
+			this->groupBox6->SuspendLayout();
 			this->groupBox3->SuspendLayout();
 			this->groupBox2->SuspendLayout();
 			this->groupBox1->SuspendLayout();
 			this->tabPage2->SuspendLayout();
 			this->groupBox5->SuspendLayout();
 			this->groupBox4->SuspendLayout();
-			this->groupBox6->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// tabControl1
@@ -112,7 +120,7 @@ namespace CorvusClient {
 			// tabPage1
 			// 
 			this->tabPage1->Controls->Add(this->groupBox6);
-			this->tabPage1->Controls->Add(this->checkBox1);
+			this->tabPage1->Controls->Add(this->cbConnectLast);
 			this->tabPage1->Controls->Add(this->groupBox3);
 			this->tabPage1->Controls->Add(this->groupBox2);
 			this->tabPage1->Controls->Add(this->groupBox1);
@@ -124,19 +132,36 @@ namespace CorvusClient {
 			this->tabPage1->Text = L"User";
 			this->tabPage1->UseVisualStyleBackColor = true;
 			// 
-			// checkBox1
+			// groupBox6
 			// 
-			this->checkBox1->AutoSize = true;
-			this->checkBox1->Location = System::Drawing::Point(320, 85);
-			this->checkBox1->Name = L"checkBox1";
-			this->checkBox1->Size = System::Drawing::Size(179, 17);
-			this->checkBox1->TabIndex = 3;
-			this->checkBox1->Text = L"Connect to last server on startup";
-			this->checkBox1->UseVisualStyleBackColor = true;
+			this->groupBox6->Controls->Add(this->txtDefaultChan);
+			this->groupBox6->Location = System::Drawing::Point(320, 6);
+			this->groupBox6->Name = L"groupBox6";
+			this->groupBox6->Size = System::Drawing::Size(298, 54);
+			this->groupBox6->TabIndex = 4;
+			this->groupBox6->TabStop = false;
+			this->groupBox6->Text = L"Default channel";
+			// 
+			// txtDefaultChan
+			// 
+			this->txtDefaultChan->Location = System::Drawing::Point(6, 19);
+			this->txtDefaultChan->Name = L"txtDefaultChan";
+			this->txtDefaultChan->Size = System::Drawing::Size(286, 20);
+			this->txtDefaultChan->TabIndex = 0;
+			// 
+			// cbConnectLast
+			// 
+			this->cbConnectLast->AutoSize = true;
+			this->cbConnectLast->Location = System::Drawing::Point(320, 85);
+			this->cbConnectLast->Name = L"cbConnectLast";
+			this->cbConnectLast->Size = System::Drawing::Size(179, 17);
+			this->cbConnectLast->TabIndex = 3;
+			this->cbConnectLast->Text = L"Connect to last server on startup";
+			this->cbConnectLast->UseVisualStyleBackColor = true;
 			// 
 			// groupBox3
 			// 
-			this->groupBox3->Controls->Add(this->textBox3);
+			this->groupBox3->Controls->Add(this->txtLocation);
 			this->groupBox3->Location = System::Drawing::Point(3, 135);
 			this->groupBox3->Name = L"groupBox3";
 			this->groupBox3->Size = System::Drawing::Size(301, 54);
@@ -144,16 +169,16 @@ namespace CorvusClient {
 			this->groupBox3->TabStop = false;
 			this->groupBox3->Text = L"Location";
 			// 
-			// textBox3
+			// txtLocation
 			// 
-			this->textBox3->Location = System::Drawing::Point(9, 19);
-			this->textBox3->Name = L"textBox3";
-			this->textBox3->Size = System::Drawing::Size(281, 20);
-			this->textBox3->TabIndex = 0;
+			this->txtLocation->Location = System::Drawing::Point(9, 19);
+			this->txtLocation->Name = L"txtLocation";
+			this->txtLocation->Size = System::Drawing::Size(281, 20);
+			this->txtLocation->TabIndex = 0;
 			// 
 			// groupBox2
 			// 
-			this->groupBox2->Controls->Add(this->textBox2);
+			this->groupBox2->Controls->Add(this->txtClantag);
 			this->groupBox2->Location = System::Drawing::Point(3, 66);
 			this->groupBox2->Name = L"groupBox2";
 			this->groupBox2->Size = System::Drawing::Size(301, 54);
@@ -161,16 +186,16 @@ namespace CorvusClient {
 			this->groupBox2->TabStop = false;
 			this->groupBox2->Text = L"Clantag";
 			// 
-			// textBox2
+			// txtClantag
 			// 
-			this->textBox2->Location = System::Drawing::Point(9, 19);
-			this->textBox2->Name = L"textBox2";
-			this->textBox2->Size = System::Drawing::Size(281, 20);
-			this->textBox2->TabIndex = 0;
+			this->txtClantag->Location = System::Drawing::Point(9, 19);
+			this->txtClantag->Name = L"txtClantag";
+			this->txtClantag->Size = System::Drawing::Size(281, 20);
+			this->txtClantag->TabIndex = 0;
 			// 
 			// groupBox1
 			// 
-			this->groupBox1->Controls->Add(this->textBox1);
+			this->groupBox1->Controls->Add(this->txtUsername);
 			this->groupBox1->Location = System::Drawing::Point(6, 6);
 			this->groupBox1->Name = L"groupBox1";
 			this->groupBox1->Size = System::Drawing::Size(298, 54);
@@ -178,12 +203,12 @@ namespace CorvusClient {
 			this->groupBox1->TabStop = false;
 			this->groupBox1->Text = L"Name";
 			// 
-			// textBox1
+			// txtUsername
 			// 
-			this->textBox1->Location = System::Drawing::Point(6, 19);
-			this->textBox1->Name = L"textBox1";
-			this->textBox1->Size = System::Drawing::Size(281, 20);
-			this->textBox1->TabIndex = 0;
+			this->txtUsername->Location = System::Drawing::Point(6, 19);
+			this->txtUsername->Name = L"txtUsername";
+			this->txtUsername->Size = System::Drawing::Size(281, 20);
+			this->txtUsername->TabIndex = 0;
 			// 
 			// tabPage2
 			// 
@@ -199,7 +224,7 @@ namespace CorvusClient {
 			// 
 			// groupBox5
 			// 
-			this->groupBox5->Controls->Add(this->textBox5);
+			this->groupBox5->Controls->Add(this->txtMSPort);
 			this->groupBox5->Location = System::Drawing::Point(6, 66);
 			this->groupBox5->Name = L"groupBox5";
 			this->groupBox5->Size = System::Drawing::Size(301, 54);
@@ -207,16 +232,16 @@ namespace CorvusClient {
 			this->groupBox5->TabStop = false;
 			this->groupBox5->Text = L"Port";
 			// 
-			// textBox5
+			// txtMSPort
 			// 
-			this->textBox5->Location = System::Drawing::Point(6, 19);
-			this->textBox5->Name = L"textBox5";
-			this->textBox5->Size = System::Drawing::Size(281, 20);
-			this->textBox5->TabIndex = 0;
+			this->txtMSPort->Location = System::Drawing::Point(6, 19);
+			this->txtMSPort->Name = L"txtMSPort";
+			this->txtMSPort->Size = System::Drawing::Size(281, 20);
+			this->txtMSPort->TabIndex = 0;
 			// 
 			// groupBox4
 			// 
-			this->groupBox4->Controls->Add(this->textBox4);
+			this->groupBox4->Controls->Add(this->txtMSAddress);
 			this->groupBox4->Location = System::Drawing::Point(6, 6);
 			this->groupBox4->Name = L"groupBox4";
 			this->groupBox4->Size = System::Drawing::Size(301, 54);
@@ -224,12 +249,12 @@ namespace CorvusClient {
 			this->groupBox4->TabStop = false;
 			this->groupBox4->Text = L"Address";
 			// 
-			// textBox4
+			// txtMSAddress
 			// 
-			this->textBox4->Location = System::Drawing::Point(6, 19);
-			this->textBox4->Name = L"textBox4";
-			this->textBox4->Size = System::Drawing::Size(281, 20);
-			this->textBox4->TabIndex = 0;
+			this->txtMSAddress->Location = System::Drawing::Point(6, 19);
+			this->txtMSAddress->Name = L"txtMSAddress";
+			this->txtMSAddress->Size = System::Drawing::Size(281, 20);
+			this->txtMSAddress->TabIndex = 0;
 			// 
 			// btnSave
 			// 
@@ -242,6 +267,7 @@ namespace CorvusClient {
 			this->btnSave->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			this->btnSave->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
 			this->btnSave->UseVisualStyleBackColor = true;
+			this->btnSave->Click += gcnew System::EventHandler(this, &frmSettings::btnSave_Click);
 			// 
 			// btnClose
 			// 
@@ -254,23 +280,7 @@ namespace CorvusClient {
 			this->btnClose->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			this->btnClose->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
 			this->btnClose->UseVisualStyleBackColor = true;
-			// 
-			// groupBox6
-			// 
-			this->groupBox6->Controls->Add(this->textBox6);
-			this->groupBox6->Location = System::Drawing::Point(320, 6);
-			this->groupBox6->Name = L"groupBox6";
-			this->groupBox6->Size = System::Drawing::Size(298, 54);
-			this->groupBox6->TabIndex = 4;
-			this->groupBox6->TabStop = false;
-			this->groupBox6->Text = L"Default channel";
-			// 
-			// textBox6
-			// 
-			this->textBox6->Location = System::Drawing::Point(6, 19);
-			this->textBox6->Name = L"textBox6";
-			this->textBox6->Size = System::Drawing::Size(286, 20);
-			this->textBox6->TabIndex = 0;
+			this->btnClose->Click += gcnew System::EventHandler(this, &frmSettings::btnClose_Click);
 			// 
 			// frmSettings
 			// 
@@ -286,6 +296,8 @@ namespace CorvusClient {
 			this->tabControl1->ResumeLayout(false);
 			this->tabPage1->ResumeLayout(false);
 			this->tabPage1->PerformLayout();
+			this->groupBox6->ResumeLayout(false);
+			this->groupBox6->PerformLayout();
 			this->groupBox3->ResumeLayout(false);
 			this->groupBox3->PerformLayout();
 			this->groupBox2->ResumeLayout(false);
@@ -297,14 +309,88 @@ namespace CorvusClient {
 			this->groupBox5->PerformLayout();
 			this->groupBox4->ResumeLayout(false);
 			this->groupBox4->PerformLayout();
-			this->groupBox6->ResumeLayout(false);
-			this->groupBox6->PerformLayout();
 			this->ResumeLayout(false);
 
 		}
 #pragma endregion
+	private: bool SaveSettings() {
+		try {
+			StreamWriter^ writer = gcnew StreamWriter(Directory::GetCurrentDirectory() + "\\settings.conf");
+
+			writer->WriteLine("username " + this->txtUsername->Text);
+			writer->WriteLine("clantag " + this->txtClantag->Text);
+			writer->WriteLine("location " + this->txtLocation->Text);
+			writer->WriteLine("defchan " + this->txtDefaultChan->Text);
+			writer->WriteLine("reconlast " + ((this->cbConnectLast->Checked) ? "1" : "0"));
+			writer->WriteLine("msaddr " + this->txtMSAddress->Text);
+			writer->WriteLine("msport " + this->txtMSPort->Text);
+
+			return true;
+		}
+		catch (Exception^ e) {
+			return false;
+		}
+	}
+
+	private: bool LoadSettings() {
+		try {
+			StreamReader^ reader = gcnew StreamReader(Directory::GetCurrentDirectory() + "\\settings.conf");
+
+			String^ szLine = "";
+
+			while ((szLine = reader->ReadLine()) != nullptr) {
+				array<String^>^ aSplit = szLine->Split(' ');
+
+				if (aSplit[0] == "username") {
+					this->txtUsername->Text = aSplit[1];
+				}
+				else if (aSplit[0] == "clantag") {
+					this->txtClantag->Text = aSplit[1];
+				}
+				else if (aSplit[0] == "location") {
+					this->txtLocation->Text = aSplit[1];
+				}
+				else if (aSplit[0] == "defchan") {
+					this->txtDefaultChan->Text = aSplit[1];
+				}
+				else if (aSplit[0] == "reconlast") {
+					this->cbConnectLast->Checked = (aSplit[1] != "0");
+				}
+				else if (aSplit[0] == "msaddr") {
+					this->txtMSAddress->Text = aSplit[1];
+				}
+				else if (aSplit[0] == "msport") {
+					this->txtMSPort->Text = aSplit[1];
+				}
+			}
+
+			return true;
+		}
+		catch (Exception^ e) {
+			return false;
+		}
+	}
+
 	private: System::Void frmSettings_Load(System::Object^ sender, System::EventArgs^ e) {
 		this->CenterToScreen();
+		this->LoadSettings();
 	}
-	};
+	private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->DialogResult = System::Windows::Forms::DialogResult::Cancel;
+		this->Close();
+	}
+	private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (this->SaveSettings()) {
+			MessageBox::Show("Settings have been saved", "Settings", MessageBoxButtons::OK, MessageBoxIcon::Information);
+
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
+			this->Close();
+
+			return;
+		}
+
+		this->DialogResult = System::Windows::Forms::DialogResult::Cancel;
+		this->Close();
+	}
+};
 }

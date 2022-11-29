@@ -63,7 +63,7 @@ struct clinfo_s {
 	char szClanTag[20];
 	char szClient[250];
 	unsigned int uiPingValue;
-	unsigned char ucaAddress[sizeof(DWORD)];
+	unsigned char ucaAddress[4];
 	bool bPutInServ;
 	bool bIsAdmin;
 	bool bGhost;
@@ -80,10 +80,26 @@ struct getchaninfo_s {
 
 struct chaninfo_s {
 	unsigned int chId;
-	DWORD iMaxUsers;
-	DWORD iCurrentUsers;
+	unsigned int iMaxUsers;
+	unsigned int iCurrentUsers;
 	bool bPassword;
 	char szName[250];
 	char szTopic[250];
+};
+
+struct serverinfo_s {
+	unsigned char ucaAddr[4];
+	unsigned short usPort;
+	unsigned short ucVer[2];
+	char szName[250];
+	char szForcedClient[250];
+	unsigned int uiMaxclients;
+	unsigned int uiCurClients;
+	bool bPassword;
+	unsigned int uiUptime;
+};
+
+struct getserverinfo_s {
+	unsigned char id;
 };
 #pragma pack(pop)

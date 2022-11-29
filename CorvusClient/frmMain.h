@@ -455,7 +455,7 @@ namespace CorvusClient {
 		}
 
 		try {
-			this->tcpClient->Connect(System::Net::Dns::Resolve(szAddress)->AddressList[0], iPort);
+			this->tcpClient->Connect(System::Net::Dns::Resolve(szHost)->AddressList[0], iPort);
 		} catch (SocketException^ e) {
 			this->iLastErrorCode = e->ErrorCode;
 			
@@ -618,7 +618,10 @@ namespace CorvusClient {
 	}
 	private: System::Void toolStripButton1_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmServers^ serverBrowser = gcnew frmServers();
-		serverBrowser->ShowDialog();
+		serverBrowser->MasterServerAddress = this->szMasterAddr + ":" + this->szMasterPort;
+		if (serverBrowser->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			this->ConnectTo(serverBrowser->SelectedServer);
+		}
 	}
 	private: System::Void toolStripButton3_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmChannels^ channelBrowser = gcnew frmChannels();

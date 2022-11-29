@@ -1,5 +1,11 @@
 #pragma once
 
+#include <stdlib.h>
+#include <string.h>
+#include <msclr\marshal.h>
+#include <msclr\marshal_cppstd.h>
+#include "structs.h"
+
 namespace CorvusClient {
 
 	using namespace System;
@@ -8,6 +14,7 @@ namespace CorvusClient {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace System::Net::Sockets;
 
 	/// <summary>
 	/// Zusammenfassung für frmServers
@@ -34,21 +41,28 @@ namespace CorvusClient {
 				delete components;
 			}
 		}
-	private: System::Windows::Forms::ListView^ listView1;
+	private: System::Windows::Forms::ListView^ lvServers;
+	protected:
+
 	protected:
 	private: System::Windows::Forms::ColumnHeader^ columnHeader1;
 	private: System::Windows::Forms::ColumnHeader^ columnHeader2;
 	private: System::Windows::Forms::ColumnHeader^ columnHeader3;
 	private: System::Windows::Forms::ColumnHeader^ columnHeader4;
-	private: System::Windows::Forms::Button^ button1;
-	private: System::Windows::Forms::Button^ button2;
-	private: System::Windows::Forms::Button^ button3;
+	private: System::Windows::Forms::Button^ btnRefresh;
+	private: System::Windows::Forms::Button^ btnConnect;
+
+
+
+
+	private: System::Windows::Forms::Timer^ tmrSocket;
+	private: System::ComponentModel::IContainer^ components;
 
 	private:
 		/// <summary>
 		/// Erforderliche Designervariable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -57,30 +71,32 @@ namespace CorvusClient {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			this->components = (gcnew System::ComponentModel::Container());
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmServers::typeid));
-			this->listView1 = (gcnew System::Windows::Forms::ListView());
+			this->lvServers = (gcnew System::Windows::Forms::ListView());
 			this->columnHeader1 = (gcnew System::Windows::Forms::ColumnHeader());
 			this->columnHeader2 = (gcnew System::Windows::Forms::ColumnHeader());
 			this->columnHeader3 = (gcnew System::Windows::Forms::ColumnHeader());
 			this->columnHeader4 = (gcnew System::Windows::Forms::ColumnHeader());
-			this->button1 = (gcnew System::Windows::Forms::Button());
-			this->button2 = (gcnew System::Windows::Forms::Button());
-			this->button3 = (gcnew System::Windows::Forms::Button());
+			this->btnRefresh = (gcnew System::Windows::Forms::Button());
+			this->btnConnect = (gcnew System::Windows::Forms::Button());
+			this->tmrSocket = (gcnew System::Windows::Forms::Timer(this->components));
 			this->SuspendLayout();
 			// 
-			// listView1
+			// lvServers
 			// 
-			this->listView1->Columns->AddRange(gcnew cli::array< System::Windows::Forms::ColumnHeader^  >(4) {
+			this->lvServers->Columns->AddRange(gcnew cli::array< System::Windows::Forms::ColumnHeader^  >(4) {
 				this->columnHeader1, this->columnHeader2,
 					this->columnHeader3, this->columnHeader4
 			});
-			this->listView1->HideSelection = false;
-			this->listView1->Location = System::Drawing::Point(0, 0);
-			this->listView1->Name = L"listView1";
-			this->listView1->Size = System::Drawing::Size(741, 260);
-			this->listView1->TabIndex = 0;
-			this->listView1->UseCompatibleStateImageBehavior = false;
-			this->listView1->View = System::Windows::Forms::View::Details;
+			this->lvServers->HideSelection = false;
+			this->lvServers->Location = System::Drawing::Point(0, 0);
+			this->lvServers->Margin = System::Windows::Forms::Padding(4);
+			this->lvServers->Name = L"lvServers";
+			this->lvServers->Size = System::Drawing::Size(987, 319);
+			this->lvServers->TabIndex = 0;
+			this->lvServers->UseCompatibleStateImageBehavior = false;
+			this->lvServers->View = System::Windows::Forms::View::Details;
 			// 
 			// columnHeader1
 			// 
@@ -100,52 +116,50 @@ namespace CorvusClient {
 			// 
 			this->columnHeader4->Text = L"Public";
 			// 
-			// button1
+			// btnRefresh
 			// 
-			this->button1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"button1.Image")));
-			this->button1->Location = System::Drawing::Point(0, 266);
-			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(146, 43);
-			this->button1->TabIndex = 1;
-			this->button1->Text = L"Refresh";
-			this->button1->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
-			this->button1->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
-			this->button1->UseVisualStyleBackColor = true;
+			this->btnRefresh->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRefresh.Image")));
+			this->btnRefresh->Location = System::Drawing::Point(0, 327);
+			this->btnRefresh->Margin = System::Windows::Forms::Padding(4);
+			this->btnRefresh->Name = L"btnRefresh";
+			this->btnRefresh->Size = System::Drawing::Size(195, 53);
+			this->btnRefresh->TabIndex = 1;
+			this->btnRefresh->Text = L"Refresh";
+			this->btnRefresh->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
+			this->btnRefresh->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
+			this->btnRefresh->UseVisualStyleBackColor = true;
+			this->btnRefresh->Click += gcnew System::EventHandler(this, &frmServers::btnRefresh_Click);
 			// 
-			// button2
+			// btnConnect
 			// 
-			this->button2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"button2.Image")));
-			this->button2->Location = System::Drawing::Point(152, 266);
-			this->button2->Name = L"button2";
-			this->button2->Size = System::Drawing::Size(146, 43);
-			this->button2->TabIndex = 2;
-			this->button2->Text = L"Connect";
-			this->button2->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
-			this->button2->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
-			this->button2->UseVisualStyleBackColor = true;
+			this->btnConnect->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnConnect.Image")));
+			this->btnConnect->Location = System::Drawing::Point(203, 327);
+			this->btnConnect->Margin = System::Windows::Forms::Padding(4);
+			this->btnConnect->Name = L"btnConnect";
+			this->btnConnect->Size = System::Drawing::Size(195, 53);
+			this->btnConnect->TabIndex = 2;
+			this->btnConnect->Text = L"Connect";
+			this->btnConnect->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
+			this->btnConnect->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
+			this->btnConnect->UseVisualStyleBackColor = true;
+			this->btnConnect->Click += gcnew System::EventHandler(this, &frmServers::btnConnect_Click);
 			// 
-			// button3
+			// tmrSocket
 			// 
-			this->button3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"button3.Image")));
-			this->button3->Location = System::Drawing::Point(592, 266);
-			this->button3->Name = L"button3";
-			this->button3->Size = System::Drawing::Size(149, 43);
-			this->button3->TabIndex = 3;
-			this->button3->Text = L"Settings...";
-			this->button3->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
-			this->button3->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
-			this->button3->UseVisualStyleBackColor = true;
+			this->tmrSocket->Enabled = true;
+			this->tmrSocket->Interval = 350;
+			this->tmrSocket->Tick += gcnew System::EventHandler(this, &frmServers::tmrSocket_Tick);
 			// 
 			// frmServers
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(741, 317);
-			this->Controls->Add(this->button3);
-			this->Controls->Add(this->button2);
-			this->Controls->Add(this->button1);
-			this->Controls->Add(this->listView1);
+			this->ClientSize = System::Drawing::Size(988, 390);
+			this->Controls->Add(this->btnConnect);
+			this->Controls->Add(this->btnRefresh);
+			this->Controls->Add(this->lvServers);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->MaximizeBox = false;
 			this->Name = L"frmServers";
 			this->Text = L"Serverbrowser";
@@ -154,8 +168,133 @@ namespace CorvusClient {
 
 		}
 #pragma endregion
+	public: System::String^ SelectedServer = "";
+	private: TcpClient^ oClient = nullptr;
+	public: System::String^ MasterServerAddress = "";
+	private: bool bQueryServerInfo = false;
+
 	private: System::Void frmServers_Load(System::Object^ sender, System::EventArgs^ e) {
+		this->lvServers->MouseDoubleClick += gcnew MouseEventHandler(this, &frmServers::lvServers_MouseDoubleClick);
+
 		this->CenterToScreen();
+
+		this->oClient = gcnew TcpClient();
+	}
+	private: System::Void btnRefresh_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (this->oClient->Connected) {
+			this->oClient->Close();
+
+			this->oClient = gcnew TcpClient();
+		}
+
+		System::String^ szHost;
+		int iPort;
+
+		if (MasterServerAddress->IndexOf(":") >= 0) {
+			szHost = MasterServerAddress->Substring(0, MasterServerAddress->IndexOf(":"));
+			iPort = int::Parse(MasterServerAddress->Substring(MasterServerAddress->IndexOf(":") + 1));
+		}
+		else {
+			szHost = MasterServerAddress;
+			iPort = 35403;
+		}
+
+		try {
+			this->oClient->Connect(System::Net::Dns::Resolve(szHost)->AddressList[0], iPort);
+		}
+		catch (SocketException^ e) {
+			MessageBox::Show("Masterserver is not reachable: " + e->ErrorCode.ToString(), "Connection failure", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+			return;
+		}
+
+		this->bQueryServerInfo = true;
+	}
+	private: System::Void tmrSocket_Tick(System::Object^ sender, System::EventArgs^ e) {
+		if (this->oClient == nullptr) {
+			return;
+		}
+
+		if (!this->oClient->Connected) {
+			return;
+		}
+
+		if (!this->oClient->GetStream()->CanRead) {
+			return;
+		}
+
+		if (this->bQueryServerInfo) {
+			if (this->oClient->GetStream()->CanWrite) {
+				this->bQueryServerInfo = false;
+
+				getserverinfo_s getserverinfo;
+				memset(&getserverinfo, 0x00, sizeof(getserverinfo));
+				getserverinfo.id = 0x01;
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(getserverinfo));
+				pin_ptr<System::Byte> pinPtrArray = &ar[0];
+				memcpy_s(pinPtrArray, sizeof(getserverinfo), &getserverinfo, sizeof(getserverinfo));
+
+				this->oClient->GetStream()->Write(ar, 0, ar->Length);
+			}
+		}
+
+		if (this->oClient->GetStream()->DataAvailable) {
+			array<Byte>^ data = gcnew array<Byte>(8192);
+
+			array<Byte>^ incoming = gcnew array<Byte>(2048);
+
+			int iDestIndex = 0;
+			int iDataRead = this->oClient->GetStream()->Read(incoming, 0, incoming->Length);
+
+			while (iDataRead > 0) {
+				Array::Copy(incoming, 0, data, iDestIndex, iDataRead);
+
+				iDestIndex += iDataRead;
+
+				if (this->oClient->GetStream()->DataAvailable) {
+					iDataRead = this->oClient->GetStream()->Read(incoming, 0, incoming->Length);
+				}
+				else {
+					break;
+				}
+			}
+
+			if (data[0] == 0x01) {
+				pin_ptr<System::Byte> pinPtrArray = &data[1];
+
+				serverinfo_s sInfo;
+				memset(&sInfo, 0x00, iDataRead - 1);
+				memcpy_s(&sInfo, iDataRead - 1, pinPtrArray, iDataRead - 1);
+
+				System::String^ szName = gcnew System::String(sInfo.szName);
+				System::String^ szAddr = sInfo.ucaAddr[0].ToString() + "." + sInfo.ucaAddr[1].ToString() + "." + sInfo.ucaAddr[2].ToString() + "." + sInfo.ucaAddr[3].ToString();
+				System::String^ szPort = sInfo.usPort.ToString();
+				System::String^ szUsers = sInfo.uiCurClients.ToString() + "/" + sInfo.uiMaxclients.ToString();
+				System::String^ szPublic = (sInfo.bPassword) ? "No" : "Yes";
+
+				array<System::String^>^ aItems = gcnew array<System::String^>(4);
+				aItems[0] = szName;
+				aItems[1] = szAddr + ":" + szPort;
+				aItems[2] = szUsers;
+				aItems[3] = szPublic;
+				ListViewItem^ lvItem = gcnew ListViewItem(aItems);
+				this->lvServers->Items->Add(lvItem);
+			}
+		}
+	}
+	private: System::Void btnConnect_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (this->lvServers->SelectedIndices->Count > 0) {
+			this->SelectedServer = this->lvServers->Items[this->lvServers->SelectedIndices[0]]->SubItems[1]->Text;
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
+			this->Close();
+		}
+	}
+	private: System::Void lvServers_MouseDoubleClick(System::Object^ sender, MouseEventArgs^ e) {
+		if (this->lvServers->SelectedIndices->Count > 0) {
+			this->SelectedServer = this->lvServers->Items[this->lvServers->SelectedIndices[0]]->SubItems[1]->Text;
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
+			this->Close();
+		}
 	}
 };
 }

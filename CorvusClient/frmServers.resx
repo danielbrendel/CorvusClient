@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="button1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnRefresh.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAyNJREFUOE91
         jl1MU2ccxt/T891zSnva03MOxdBmRKWLCApYrBg/ME52NNkUlpV2ML8ztMUaxGBSQPBCY3sDfpUIMohj
@@ -137,7 +137,7 @@
         PmBOFJSfW8h64rHsVyDkf+cWK4BcsfSWAAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="button2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnConnect.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAoxJREFUOE+9
         k11Ik1EYx593q8SxrExIggq6MRIWLMELYV7VjWMwuggUunDrwpFiF25tC4N0NNxdGCSDlVgbk7IkR4wx
@@ -154,22 +154,7 @@
         RK5CYII=
 </value>
   </data>
-  <data name="button3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAvdJREFUOE99
-        U1ssm2EY/tsmtbpoQ1IRErvY3DB3S4gLu3Ex42IY0wVl2YWt2IqJBS03Uy6wDK2LlTlsc2irldED1iFR
-        51NRZz3SWrLLRSTfu+/79ydLZPMk78Wf73vf5/B+P/Uv8Pl8KikpKSIz81HCw/T0uxh8LpfLnF4DYVgY
-        u0GheLa7t2/3+k7RmT8Ap2d+cHu8l8srqxaJpPgeNyiIuX0Fd+LiBPMLixP+wDl4PF5kt2+Bbc6G1tc3
-        wOHYRS6XG3ynZ0ij1SpCQ0OZLgbh4eGchcWlb4RtY2MTpianoKenF5qbW6BL3QVjX8dgcmISdnYcQFR9
-        /jJQx+FwmG6M5paWUsK8traOdFodFBeXoOzsx5CVlY3a3rdB5etKVF1dA8ZxI8L2ANu7zBGJ4uhmoVDI
-        Ojg6PtnDB2aTGdQf1JCXlw9kgOSFBLQaLYhET+hvWa0MrNbvdC5Gk0lND7ifkhJDvC0tLUNHeweSy+tg
-        eGgY9fX2gcloQrig4W0DrQgXIgOxFXTidPkwOUWJCwrSAuc/YG7OBnKZnGaqqnpDmoHY0ev1MD42DtJX
-        UpBKy6AXZ7Oysko2g3DwPCpfLH6A/aPZmVnA7DRTeVk5zazTjSCDwUBCRFgd4DzojLa2thEZEBsbe4NK
-        Tk6OxhbAZpsHpVIFJSWlMDQ4BN1d3bQKHBzIGGU5OSIYNYzC/sEhHJ84nSEhIRQlEAgonKzD7fbQngcH
-        BqGo6DmtpLDwKdIMayA3N4/+VigaEVkxyUyrG2mnQySoq68Xk/2SN2DQG6CivIJmJNXa+g5qamqhqbEJ
-        LGYLHB4dg8fr+5WalnaLaf+jYspq1eD1oO3tHXIR4U2ASqlC/f2fyHrR9PQM4OTRqT+A2juUEqb1L6Ki
-        ooLMFks/vkAkwuamnYQFdlxkKNkUZr5QdXa+5PF4TNcVBAcHUzjEVPyszS6354L8ULjA6XL/xA/nY3pG
-        RgyLxWJuXwM2m03djo7mJiYm3oyPT4iIjIz8TxdF/Qa/+w2R80S/QgAAAABJRU5ErkJggg==
-</value>
-  </data>
+  <metadata name="tmrSocket.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
 </root>

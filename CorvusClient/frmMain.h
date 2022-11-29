@@ -142,7 +142,7 @@ namespace CorvusClient {
 			this->toolStrip1->LayoutStyle = System::Windows::Forms::ToolStripLayoutStyle::HorizontalStackWithOverflow;
 			this->toolStrip1->Location = System::Drawing::Point(0, 0);
 			this->toolStrip1->Name = L"toolStrip1";
-			this->toolStrip1->Size = System::Drawing::Size(972, 57);
+			this->toolStrip1->Size = System::Drawing::Size(1296, 70);
 			this->toolStrip1->TabIndex = 0;
 			this->toolStrip1->Text = L"toolStrip1";
 			// 
@@ -163,7 +163,7 @@ namespace CorvusClient {
 			this->toolStripButton9->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton9.Image")));
 			this->toolStripButton9->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton9->Name = L"toolStripButton9";
-			this->toolStripButton9->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton9->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton9->Text = L"Connect";
 			this->toolStripButton9->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton9_Click);
 			// 
@@ -174,14 +174,14 @@ namespace CorvusClient {
 			this->toolStripButton2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton2.Image")));
 			this->toolStripButton2->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton2->Name = L"toolStripButton2";
-			this->toolStripButton2->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton2->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton2->Text = L"Disconnect";
 			this->toolStripButton2->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton2_Click);
 			// 
 			// toolStripSeparator1
 			// 
 			this->toolStripSeparator1->Name = L"toolStripSeparator1";
-			this->toolStripSeparator1->Size = System::Drawing::Size(6, 57);
+			this->toolStripSeparator1->Size = System::Drawing::Size(6, 70);
 			// 
 			// toolStripButton3
 			// 
@@ -190,7 +190,7 @@ namespace CorvusClient {
 			this->toolStripButton3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton3.Image")));
 			this->toolStripButton3->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton3->Name = L"toolStripButton3";
-			this->toolStripButton3->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton3->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton3->Text = L"Channels";
 			this->toolStripButton3->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton3_Click);
 			// 
@@ -201,7 +201,7 @@ namespace CorvusClient {
 			this->toolStripButton8->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton8.Image")));
 			this->toolStripButton8->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton8->Name = L"toolStripButton8";
-			this->toolStripButton8->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton8->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton8->Text = L"Chat with user";
 			this->toolStripButton8->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton8_Click);
 			// 
@@ -212,7 +212,7 @@ namespace CorvusClient {
 			this->toolStripButton4->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton4.Image")));
 			this->toolStripButton4->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton4->Name = L"toolStripButton4";
-			this->toolStripButton4->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton4->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton4->Text = L"Auth";
 			this->toolStripButton4->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton4_Click);
 			// 
@@ -223,7 +223,7 @@ namespace CorvusClient {
 			this->toolStripButton5->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton5.Image")));
 			this->toolStripButton5->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton5->Name = L"toolStripButton5";
-			this->toolStripButton5->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton5->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton5->Text = L"Kick user";
 			this->toolStripButton5->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton5_Click);
 			// 
@@ -234,14 +234,14 @@ namespace CorvusClient {
 			this->toolStripButton6->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton6.Image")));
 			this->toolStripButton6->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton6->Name = L"toolStripButton6";
-			this->toolStripButton6->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton6->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton6->Text = L"Ban user";
 			this->toolStripButton6->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton6_Click);
 			// 
 			// toolStripSeparator2
 			// 
 			this->toolStripSeparator2->Name = L"toolStripSeparator2";
-			this->toolStripSeparator2->Size = System::Drawing::Size(6, 57);
+			this->toolStripSeparator2->Size = System::Drawing::Size(6, 70);
 			// 
 			// toolStripButton10
 			// 
@@ -249,14 +249,14 @@ namespace CorvusClient {
 			this->toolStripButton10->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton10.Image")));
 			this->toolStripButton10->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton10->Name = L"toolStripButton10";
-			this->toolStripButton10->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton10->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton10->Text = L"Settings";
 			this->toolStripButton10->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton10_Click);
 			// 
 			// toolStripSeparator3
 			// 
 			this->toolStripSeparator3->Name = L"toolStripSeparator3";
-			this->toolStripSeparator3->Size = System::Drawing::Size(6, 57);
+			this->toolStripSeparator3->Size = System::Drawing::Size(6, 70);
 			// 
 			// toolStripButton7
 			// 
@@ -264,7 +264,7 @@ namespace CorvusClient {
 			this->toolStripButton7->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton7.Image")));
 			this->toolStripButton7->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton7->Name = L"toolStripButton7";
-			this->toolStripButton7->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton7->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton7->Text = L"About";
 			this->toolStripButton7->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton7_Click);
 			// 
@@ -274,26 +274,29 @@ namespace CorvusClient {
 			this->toolStripButton11->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton11.Image")));
 			this->toolStripButton11->ImageTransparentColor = System::Drawing::Color::Magenta;
 			this->toolStripButton11->Name = L"toolStripButton11";
-			this->toolStripButton11->Size = System::Drawing::Size(36, 54);
+			this->toolStripButton11->Size = System::Drawing::Size(36, 67);
 			this->toolStripButton11->Text = L"Web";
 			this->toolStripButton11->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton11_Click);
 			// 
 			// rtbChat
 			// 
+			this->rtbChat->BackColor = System::Drawing::Color::Gainsboro;
 			this->rtbChat->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->rtbChat->Location = System::Drawing::Point(0, 60);
+			this->rtbChat->Location = System::Drawing::Point(0, 74);
+			this->rtbChat->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->rtbChat->Name = L"rtbChat";
-			this->rtbChat->Size = System::Drawing::Size(826, 394);
+			this->rtbChat->Size = System::Drawing::Size(1100, 469);
 			this->rtbChat->TabIndex = 1;
 			this->rtbChat->Text = L"";
 			// 
 			// statusStrip1
 			// 
 			this->statusStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->lblConnection });
-			this->statusStrip1->Location = System::Drawing::Point(0, 481);
+			this->statusStrip1->Location = System::Drawing::Point(0, 579);
 			this->statusStrip1->Name = L"statusStrip1";
-			this->statusStrip1->Size = System::Drawing::Size(972, 22);
+			this->statusStrip1->Padding = System::Windows::Forms::Padding(1, 0, 19, 0);
+			this->statusStrip1->Size = System::Drawing::Size(1296, 22);
 			this->statusStrip1->TabIndex = 2;
 			this->statusStrip1->Text = L"statusStrip1";
 			// 
@@ -307,23 +310,26 @@ namespace CorvusClient {
 			// 
 			this->txtMessage->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtMessage->Location = System::Drawing::Point(0, 453);
+			this->txtMessage->Location = System::Drawing::Point(0, 541);
+			this->txtMessage->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->txtMessage->Multiline = true;
 			this->txtMessage->Name = L"txtMessage";
-			this->txtMessage->Size = System::Drawing::Size(826, 27);
+			this->txtMessage->Size = System::Drawing::Size(1100, 24);
 			this->txtMessage->TabIndex = 3;
 			// 
 			// lbUsers
 			// 
+			this->lbUsers->BackColor = System::Drawing::Color::Gainsboro;
 			this->lbUsers->ContextMenuStrip = this->ctxUser;
 			this->lbUsers->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lbUsers->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lbUsers->FormattingEnabled = true;
 			this->lbUsers->ItemHeight = 18;
-			this->lbUsers->Location = System::Drawing::Point(822, 60);
+			this->lbUsers->Location = System::Drawing::Point(1096, 74);
+			this->lbUsers->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->lbUsers->Name = L"lbUsers";
-			this->lbUsers->Size = System::Drawing::Size(151, 418);
+			this->lbUsers->Size = System::Drawing::Size(200, 508);
 			this->lbUsers->TabIndex = 4;
 			// 
 			// ctxUser
@@ -381,9 +387,9 @@ namespace CorvusClient {
 			// 
 			// frmMain
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(972, 503);
+			this->ClientSize = System::Drawing::Size(1296, 601);
 			this->Controls->Add(this->lbUsers);
 			this->Controls->Add(this->txtMessage);
 			this->Controls->Add(this->statusStrip1);
@@ -391,6 +397,7 @@ namespace CorvusClient {
 			this->Controls->Add(this->toolStrip1);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
+			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->MaximizeBox = false;
 			this->Name = L"frmMain";
 			this->Text = L"CorvusClient";
@@ -411,6 +418,8 @@ namespace CorvusClient {
 	private: System::String^ szLoginPassword = "";
 	private: System::String^ szUsername = "User";
 	private: System::String^ szClantag = "";
+	private: System::String^ szEmail = "";
+	private: System::String^ szFullname = "";
 	private: System::String^ szLocation = "";
 	private: System::String^ szDefaultChan = "#Lobby";
 	private: System::String^ szCurrentChan = "";
@@ -420,6 +429,9 @@ namespace CorvusClient {
 	private: System::String^ szMasterPort;
 	private: bool bReconnectLast;
 	private: System::String^ szLastServer;
+	private: bool bGetNextChanInfo = false;
+	private: bool bLeaveOldChannel = false;
+	private: System::String^ szOldChannel = "";
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -452,6 +464,7 @@ namespace CorvusClient {
 
 		this->szLastServer = szAddress;
 
+		this->lblConnection->Text = "Connected to " + szAddress;
 		this->toolStripButton2->Enabled = true;
 		this->toolStripButton3->Enabled = true;
 		this->toolStripButton4->Enabled = true;
@@ -527,6 +540,17 @@ namespace CorvusClient {
 				else if (aSplit[0] == "clantag") {
 					this->szClantag = aSplit[1];
 				}
+				else if (aSplit[0] == "email") {
+					this->szEmail = aSplit[1];
+				}
+				else if (aSplit[0] == "fullname") {
+					for (int i = 1; i < aSplit->Length; i++) {
+						this->szFullname += aSplit[i];
+						if (i < aSplit->Length - 1) {
+							this->szFullname += " ";
+						}
+					}
+				}
 				else if (aSplit[0] == "location") {
 					this->szLocation = aSplit[1];
 				}
@@ -598,7 +622,27 @@ namespace CorvusClient {
 	}
 	private: System::Void toolStripButton3_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmChannels^ channelBrowser = gcnew frmChannels();
-		channelBrowser->ShowDialog();
+		if (channelBrowser->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			if ((this->tcpClient != nullptr) && (this->tcpClient->Connected)) {
+				chanjoin_s joinchan;
+				memset(&joinchan, 0x00, sizeof(joinchan));
+				joinchan.id = 0x09;
+
+				marshal_context^ context = gcnew marshal_context();
+
+				const char* cp1 = context->marshal_as<const char*>(channelBrowser->SelectedChannel);
+				strcpy_s(joinchan.szName, cp1);
+
+				const char* cp2 = context->marshal_as<const char*>(channelBrowser->SelectedPassword);
+				strcpy_s(joinchan.szPassword, cp2);
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(joinchan));
+				pin_ptr<System::Byte> pinPtrArray = &ar[0];
+				memcpy_s(pinPtrArray, sizeof(joinchan), &joinchan, sizeof(joinchan));
+
+				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+			}
+		}
 	}
 	private: System::Void toolStripButton10_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmSettings^ settings = gcnew frmSettings();
@@ -633,6 +677,49 @@ namespace CorvusClient {
 			return;
 		}
 
+		if (this->tcpClient->GetStream()->CanWrite) {
+			if (this->bGetNextChanInfo) {
+				this->bGetNextChanInfo = false;
+
+				getchaninfo_s getchaninfo;
+				memset(&getchaninfo, 0x00, sizeof(getchaninfo));
+				getchaninfo.id = 0x0C;
+
+				marshal_context^ context = gcnew marshal_context();
+
+				const char* cp1 = context->marshal_as<const char*>(this->szCurrentChan);
+				strcpy_s(getchaninfo.szName, cp1);
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(getchaninfo));
+				pin_ptr<System::Byte> pinPtrArray = &ar[0];
+				memcpy_s(pinPtrArray, sizeof(getchaninfo), &getchaninfo, sizeof(getchaninfo));
+
+				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+				return;
+			}
+			else if (this->bLeaveOldChannel) {
+				this->bLeaveOldChannel = false;
+
+				leavechan_s leavechan;
+				memset(&leavechan, 0x00, sizeof(leavechan));
+				leavechan.id = 0x0A;
+
+				marshal_context^ context = gcnew marshal_context();
+
+				const char* cp1 = context->marshal_as<const char*>(this->szOldChannel);
+				strcpy_s(leavechan.szName, cp1);
+
+				array<Byte>^ ar = gcnew array<Byte>(sizeof(leavechan));
+				pin_ptr<System::Byte> pinPtrArray = &ar[0];
+				memcpy_s(pinPtrArray, sizeof(leavechan), &leavechan, sizeof(leavechan));
+
+				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+				return;
+			}
+		}
+
 		if (this->tcpClient->GetStream()->DataAvailable) {
 			array<Byte>^ data = gcnew array<Byte>(8192);
 
@@ -653,8 +740,6 @@ namespace CorvusClient {
 					break;
 				}
 			}
-
-			this->WriteToChat("Message ID: " + data[0].ToString(), Color::Black);
 
 			if (data[0] == 0x01) {
 				marshal_context^ context = gcnew marshal_context();
@@ -760,6 +845,32 @@ namespace CorvusClient {
 				memcpy_s(pinPtrArray2, sizeof(chanusers), &chanusers, sizeof(chanusers));
 
 				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+				pin_ptr<System::Byte> pinPtrArray = &data[5];
+
+				char ptr1[250];
+				memset(ptr1, 0x00, sizeof(ptr1));
+				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
+
+				pinPtrArray = &data[255];
+
+				char ptr2[250];
+				memset(ptr2, 0x00, sizeof(ptr2));
+				memcpy_s(ptr2, sizeof(ptr2), pinPtrArray, sizeof(ptr2));
+
+				System::String^ szUsername = gcnew System::String(ptr1);
+				System::String^ szChannel = gcnew System::String(ptr2);
+
+				this->WriteToChat(szUsername + " has joined " + szChannel, Color::Black);
+
+				this->bGetNextChanInfo = true;
+
+				if ((szUsername == this->szUsername) && (szChannel != this->szCurrentChan)) {
+					this->bLeaveOldChannel = true;
+					
+					this->szOldChannel = this->szCurrentChan;
+					this->szCurrentChan = szChannel;
+				}
 			}
 			else if (data[0] == 0x09) {
 				pin_ptr<System::Byte> pinPtrArray = &data[1];
@@ -829,6 +940,23 @@ namespace CorvusClient {
 				memcpy_s(pinPtrArray2, sizeof(chanusers), &chanusers, sizeof(chanusers));
 
 				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+				pin_ptr<System::Byte> pinPtrArray = &data[5];
+
+				char ptr1[250];
+				memset(ptr1, 0x00, sizeof(ptr1));
+				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
+
+				pinPtrArray = &data[255];
+
+				char ptr2[250];
+				memset(ptr2, 0x00, sizeof(ptr2));
+				memcpy_s(ptr2, sizeof(ptr2), pinPtrArray, sizeof(ptr2));
+
+				System::String^ szUsername = gcnew System::String(ptr1);
+				System::String^ szChannel = gcnew System::String(ptr2);
+
+				this->WriteToChat(szUsername + " has left " + szChannel, Color::Black);
 			}
 			else if (data[0] == 0x0C) {
 				pin_ptr<System::Byte> pinPtrArray = &data[1];
@@ -863,6 +991,77 @@ namespace CorvusClient {
 				chat->MessageReceived(szMessage);
 				chat->Show(this);
 			}
+			else if (data[0] == 0x0B) {
+				pin_ptr<System::Byte> pinPtrArray = &data[1];
+
+				char ptr1[250];
+				memset(ptr1, 0x00, sizeof(ptr1));
+				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
+
+				System::String^ szMessage = gcnew System::String(ptr1);
+
+				this->WriteToChat("** (Server Notice) " + szMessage + " **", Color::FromArgb(241, 115, 255));
+			}
+			else if (data[0] == 0x0E) {
+				pin_ptr<System::Byte> pinPtrArray = &data[5];
+
+				char ptr1[250];
+				memset(ptr1, 0x00, sizeof(ptr1));
+				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
+
+				System::String^ szUsername = gcnew System::String(ptr1);
+
+				this->WriteToChat("** " + szUsername + " has joined the server **", Color::Gray);
+			}
+			else if (data[0] == 0x0F) {
+				pin_ptr<System::Byte> pinPtrArray = &data[5];
+
+				char ptr1[250];
+				memset(ptr1, 0x00, sizeof(ptr1));
+				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
+
+				System::String^ szUsername = gcnew System::String(ptr1);
+
+				this->WriteToChat("** " + szUsername + " has left the server **", Color::Gray);
+			}
+			else if (data[0] == 0x05) {
+				pin_ptr<System::Byte> pinPtrArray = &data[1];
+
+				clinfo_s clinfo;
+				memset(&clinfo, 0x00, sizeof(clinfo));
+				memcpy_s(&clinfo, sizeof(clinfo), pinPtrArray, sizeof(clinfo));
+
+				System::String^ szName = gcnew System::String(clinfo.szName);
+				System::String^ szClanTag = gcnew System::String(clinfo.szClanTag);
+				System::String^ szClient = gcnew System::String(clinfo.szClient);
+				System::String^ szFullname = gcnew System::String(clinfo.szFullname);
+				System::String^ szEmail = gcnew System::String(clinfo.szEmail);
+				System::String^ szCountry = gcnew System::String(clinfo.szCountry);
+
+				this->WriteToChat("// Who-Is information for " + szName, Color::Black);
+				this->WriteToChat("Client-ID: " + clinfo.clId.ToString(), Color::Black);
+				this->WriteToChat("Clan-Tag: " + szClanTag, Color::Black);
+				this->WriteToChat("Client: " + szClient, Color::Black);
+				this->WriteToChat("Fullname: " + szFullname, Color::Black);
+				this->WriteToChat("E-Mail: " + szEmail, Color::Black);
+				this->WriteToChat("Country: " + szCountry, Color::Black);
+				this->WriteToChat("Is-Bot: " + clinfo.bIsBot.ToString(), Color::Black);
+				this->WriteToChat("Is-Admin: " + clinfo.bIsAdmin.ToString(), Color::Black);
+				this->WriteToChat("Address: " + clinfo.ucaAddress[0].ToString() + "." + clinfo.ucaAddress[1].ToString() + "." + clinfo.ucaAddress[2].ToString() + "." + clinfo.ucaAddress[3].ToString(), Color::Black);
+				this->WriteToChat("// End of Whoi-Is information", Color::Black);
+			}
+			else if (data[0] == 0x08) {
+				pin_ptr<System::Byte> pinPtrArray = &data[1];
+
+				chaninfo_s chaninfo;
+				memset(&chaninfo, 0x00, sizeof(chaninfo));
+				memcpy_s(&chaninfo, sizeof(chaninfo), pinPtrArray, sizeof(chaninfo));
+
+				System::String^ szName = gcnew System::String(chaninfo.szName);
+				System::String^ szTopic = gcnew System::String(chaninfo.szTopic);
+
+				this->WriteToChat("Topic of " + szName + ": " + szTopic, Color::Black);
+			}
 		}
 	}
 	private: System::Void toolStripButton2_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -870,6 +1069,10 @@ namespace CorvusClient {
 	}
 	private: System::Void txtMessage_OnKeyPress(System::Object^ sender, KeyPressEventArgs^ e) {
 		if (e->KeyChar == (char)13) {
+			if ((this->tcpClient == nullptr) || (!this->tcpClient->Connected) || (!this->tcpClient->GetStream()->CanWrite)) {
+				return;
+			}
+
 			chanmsg_s chanmsg;
 			memset(&chanmsg, 0x00, sizeof(chanmsg));
 			chanmsg.id = 0x07;
@@ -994,6 +1197,10 @@ namespace CorvusClient {
 			return;
 		}
 
+		if ((!this->tcpClient->Connected) || (!this->tcpClient->GetStream()->CanWrite)) {
+			return;
+		}
+
 		whois_s whois;
 		memset(&whois, 0x00, sizeof(whois));
 		whois.id = 0x06;
@@ -1014,6 +1221,10 @@ namespace CorvusClient {
 			return;
 		}
 
+		if ((!this->tcpClient->Connected) || (!this->tcpClient->GetStream()->CanWrite)) {
+			return;
+		}
+
 		kickorban_s kickorban;
 		memset(&kickorban, 0x00, sizeof(kickorban));
 		kickorban.id = 0x0F;
@@ -1031,6 +1242,10 @@ namespace CorvusClient {
 	}
 	private: System::Void banToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (this->lbUsers->SelectedIndex == -1) {
+			return;
+		}
+
+		if ((!this->tcpClient->Connected) || (!this->tcpClient->GetStream()->CanWrite)) {
 			return;
 		}
 

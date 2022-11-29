@@ -35,6 +35,9 @@
     <ClCompile Include="frmSettings.cpp" />
   </ItemGroup>
   <ItemGroup>
+	<ClInclude Include="frmMain.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmChannels.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -42,9 +45,6 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmInputBox.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
-    <ClInclude Include="frmMain.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmPrivChat.h">

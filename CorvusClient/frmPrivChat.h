@@ -142,6 +142,10 @@ namespace CorvusClient {
 	}
 	private: System::Void txtInput_OnKeyPress(System::Object^ sender, KeyPressEventArgs^ e) {
 		if (e->KeyChar == (char)13) {
+			if ((!this->oClient->Connected) || (!this->oClient->GetStream()->CanWrite)) {
+				return;
+			}
+
 			privmsg_s privmsg;
 			memset(&privmsg, 0x00, sizeof(privmsg));
 			privmsg.id = 0x08;

@@ -284,8 +284,9 @@ namespace CorvusClient {
 			this->rtbChat->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->rtbChat->Location = System::Drawing::Point(0, 74);
-			this->rtbChat->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->rtbChat->Margin = System::Windows::Forms::Padding(4);
 			this->rtbChat->Name = L"rtbChat";
+			this->rtbChat->ReadOnly = true;
 			this->rtbChat->Size = System::Drawing::Size(1100, 469);
 			this->rtbChat->TabIndex = 1;
 			this->rtbChat->Text = L"";
@@ -311,7 +312,7 @@ namespace CorvusClient {
 			this->txtMessage->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->txtMessage->Location = System::Drawing::Point(0, 541);
-			this->txtMessage->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->txtMessage->Margin = System::Windows::Forms::Padding(4);
 			this->txtMessage->Multiline = true;
 			this->txtMessage->Name = L"txtMessage";
 			this->txtMessage->Size = System::Drawing::Size(1100, 24);
@@ -327,7 +328,7 @@ namespace CorvusClient {
 			this->lbUsers->FormattingEnabled = true;
 			this->lbUsers->ItemHeight = 18;
 			this->lbUsers->Location = System::Drawing::Point(1096, 74);
-			this->lbUsers->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->lbUsers->Margin = System::Windows::Forms::Padding(4);
 			this->lbUsers->Name = L"lbUsers";
 			this->lbUsers->Size = System::Drawing::Size(200, 508);
 			this->lbUsers->TabIndex = 4;
@@ -382,7 +383,7 @@ namespace CorvusClient {
 			// 
 			// tmrPing
 			// 
-			this->tmrPing->Interval = 1000;
+			this->tmrPing->Interval = 12000;
 			this->tmrPing->Tick += gcnew System::EventHandler(this, &frmMain::tmrPing_Tick);
 			// 
 			// frmMain
@@ -397,7 +398,7 @@ namespace CorvusClient {
 			this->Controls->Add(this->toolStrip1);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->MaximizeBox = false;
 			this->Name = L"frmMain";
 			this->Text = L"CorvusClient";
@@ -432,6 +433,9 @@ namespace CorvusClient {
 	private: bool bGetNextChanInfo = false;
 	private: bool bLeaveOldChannel = false;
 	private: System::String^ szOldChannel = "";
+	private: frmChannels^ channelBrowser;
+	private: bool bQuit = false;
+	private: System::String^ szQuitMessage = "";
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -461,6 +465,8 @@ namespace CorvusClient {
 			
 			return false;
 		}
+
+		this->channelBrowser->SetSocket(this->tcpClient);
 
 		this->szLastServer = szAddress;
 
@@ -557,6 +563,14 @@ namespace CorvusClient {
 				else if (aSplit[0] == "defchan") {
 					this->szDefaultChan = aSplit[1];
 				}
+				else if (aSplit[0] == "quitmsg") {
+					for (int i = 1; i < aSplit->Length; i++) {
+						this->szQuitMessage += aSplit[i];
+						if (i < aSplit->Length - 1) {
+							this->szQuitMessage += " ";
+						}
+					}
+				}
 				else if (aSplit[0] == "reconlast") {
 					this->bReconnectLast = (aSplit[1] != "0");
 				}
@@ -604,6 +618,8 @@ namespace CorvusClient {
 		this->Shown += gcnew EventHandler(this, &CorvusClient::frmMain::OnFormShown);
 		this->txtMessage->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmMain::txtMessage_OnKeyPress);
 
+		this->channelBrowser = gcnew frmChannels();
+
 		this->CenterToScreen();
 		this->LoadSettings();
 		this->LoadLastServ();
@@ -624,28 +640,7 @@ namespace CorvusClient {
 		}
 	}
 	private: System::Void toolStripButton3_Click(System::Object^ sender, System::EventArgs^ e) {
-		frmChannels^ channelBrowser = gcnew frmChannels();
-		if (channelBrowser->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
-			if ((this->tcpClient != nullptr) && (this->tcpClient->Connected)) {
-				chanjoin_s joinchan;
-				memset(&joinchan, 0x00, sizeof(joinchan));
-				joinchan.id = 0x09;
-
-				marshal_context^ context = gcnew marshal_context();
-
-				const char* cp1 = context->marshal_as<const char*>(channelBrowser->SelectedChannel);
-				strcpy_s(joinchan.szName, cp1);
-
-				const char* cp2 = context->marshal_as<const char*>(channelBrowser->SelectedPassword);
-				strcpy_s(joinchan.szPassword, cp2);
-
-				array<Byte>^ ar = gcnew array<Byte>(sizeof(joinchan));
-				pin_ptr<System::Byte> pinPtrArray = &ar[0];
-				memcpy_s(pinPtrArray, sizeof(joinchan), &joinchan, sizeof(joinchan));
-
-				this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
-			}
-		}
+		channelBrowser->Show();
 	}
 	private: System::Void toolStripButton10_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmSettings^ settings = gcnew frmSettings();
@@ -805,9 +800,11 @@ namespace CorvusClient {
 				memset(ptr, 0x00, iDataRead - 1);
 				memcpy_s(ptr, iDataRead - 1, pinPtrArray, iDataRead - 1);
 
-				System::String^ szMotd = gcnew System::String(ptr);
+				array<System::String^>^ szMotd = (gcnew System::String(ptr))->Split(0x04);
 
-				this->WriteToChat(szMotd, Color::Gray);
+				for each (auto line in szMotd) {
+					this->WriteToChat(line, Color::Gray);
+				}
 
 				chanjoin_s joinchan;
 				memset(&joinchan, 0x00, sizeof(joinchan));
@@ -873,6 +870,8 @@ namespace CorvusClient {
 					
 					this->szOldChannel = this->szCurrentChan;
 					this->szCurrentChan = szChannel;
+
+					this->lblConnection->Text = "Connected to " + this->szLastServer + " | talking in " + szChannel;
 				}
 			}
 			else if (data[0] == 0x09) {
@@ -1053,6 +1052,9 @@ namespace CorvusClient {
 				this->WriteToChat("Address: " + clinfo.ucaAddress[0].ToString() + "." + clinfo.ucaAddress[1].ToString() + "." + clinfo.ucaAddress[2].ToString() + "." + clinfo.ucaAddress[3].ToString(), Color::Black);
 				this->WriteToChat("// End of Whoi-Is information", Color::Black);
 			}
+			else if (data[0] == 0x07) {
+				this->channelBrowser->SetChannelAmount(BitConverter::ToInt32(data, 1));
+			}
 			else if (data[0] == 0x08) {
 				pin_ptr<System::Byte> pinPtrArray = &data[1];
 
@@ -1062,13 +1064,30 @@ namespace CorvusClient {
 
 				System::String^ szName = gcnew System::String(chaninfo.szName);
 				System::String^ szTopic = gcnew System::String(chaninfo.szTopic);
+				System::String^ szUsers = chaninfo.iCurrentUsers.ToString() + "/" + chaninfo.iMaxUsers.ToString();
+				System::String^ szPasswordHint = (chaninfo.bPassword) ? "Yes" : "No";
 
-				this->WriteToChat("Topic of " + szName + ": " + szTopic, Color::Black);
+				this->channelBrowser->AddChannelInfo(szName, szTopic, szUsers, szPasswordHint);
 			}
 		}
 	}
 	private: System::Void toolStripButton2_Click(System::Object^ sender, System::EventArgs^ e) {
-		this->Disconnect();
+		quit_s quit;
+		memset(&quit, 0x00, sizeof(quit));
+		quit.id = 0x17;
+
+		marshal_context^ context = gcnew marshal_context();
+
+		const char* cp1 = context->marshal_as<const char*>(this->szQuitMessage);
+		strcpy_s(quit.szReason, cp1);
+
+		array<Byte>^ ar = gcnew array<Byte>(sizeof(quit));
+		pin_ptr<System::Byte> pinPtrArray = &ar[0];
+		memcpy_s(pinPtrArray, sizeof(quit), &quit, sizeof(quit));
+
+		this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
+
+		this->bQuit = true;
 	}
 	private: System::Void txtMessage_OnKeyPress(System::Object^ sender, KeyPressEventArgs^ e) {
 		if (e->KeyChar == (char)13) {
@@ -1169,6 +1188,12 @@ namespace CorvusClient {
 		this->iPingCounter++;
 		if (this->iPingCounter >= 10) {
 			this->WriteToChat("Connection to server timed out", Color::Red);
+			this->Disconnect();
+		}
+
+		if (this->bQuit) {
+			this->bQuit = false;
+
 			this->Disconnect();
 		}
 	}

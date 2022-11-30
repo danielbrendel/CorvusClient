@@ -89,6 +89,8 @@ namespace CorvusClient {
 				this->columnHeader1, this->columnHeader2,
 					this->columnHeader3, this->columnHeader4
 			});
+			this->lvServers->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
 			this->lvServers->HideSelection = false;
 			this->lvServers->Location = System::Drawing::Point(0, 0);
 			this->lvServers->Margin = System::Windows::Forms::Padding(4);
@@ -174,11 +176,15 @@ namespace CorvusClient {
 	private: bool bQueryServerInfo = false;
 
 	private: System::Void frmServers_Load(System::Object^ sender, System::EventArgs^ e) {
+		this->Shown += gcnew EventHandler(this, &frmServers::OnFormShown);
 		this->lvServers->MouseDoubleClick += gcnew MouseEventHandler(this, &frmServers::lvServers_MouseDoubleClick);
 
 		this->CenterToScreen();
 
 		this->oClient = gcnew TcpClient();
+	}
+	private: System::Void OnFormShown(System::Object^ sender, System::EventArgs^ e) {
+		this->btnRefresh->PerformClick();
 	}
 	private: System::Void btnRefresh_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (this->oClient->Connected) {
@@ -208,6 +214,7 @@ namespace CorvusClient {
 		}
 
 		this->bQueryServerInfo = true;
+		this->lvServers->Items->Clear();
 	}
 	private: System::Void tmrSocket_Tick(System::Object^ sender, System::EventArgs^ e) {
 		if (this->oClient == nullptr) {

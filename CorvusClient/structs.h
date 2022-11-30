@@ -102,4 +102,18 @@ struct serverinfo_s {
 struct getserverinfo_s {
 	unsigned char id;
 };
+
+struct chanamount_s {
+	unsigned char id;
+};
+
+struct getchaninfoid_s {
+	unsigned char id;
+	unsigned int chanId;
+};
+
+struct quit_s {
+	unsigned char id;
+	char szReason[250];
+};
 #pragma pack(pop)

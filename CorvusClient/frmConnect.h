@@ -138,6 +138,7 @@ namespace CorvusClient {
 			this->Controls->Add(this->btnConnect);
 			this->Controls->Add(this->groupBox1);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->MaximizeBox = false;
 			this->Name = L"frmConnect";
 			this->Text = L"Connect to server";

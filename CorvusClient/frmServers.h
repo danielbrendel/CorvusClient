@@ -93,9 +93,8 @@ namespace CorvusClient {
 				static_cast<System::Byte>(0)));
 			this->lvServers->HideSelection = false;
 			this->lvServers->Location = System::Drawing::Point(0, 0);
-			this->lvServers->Margin = System::Windows::Forms::Padding(4);
 			this->lvServers->Name = L"lvServers";
-			this->lvServers->Size = System::Drawing::Size(987, 319);
+			this->lvServers->Size = System::Drawing::Size(741, 260);
 			this->lvServers->TabIndex = 0;
 			this->lvServers->UseCompatibleStateImageBehavior = false;
 			this->lvServers->View = System::Windows::Forms::View::Details;
@@ -121,10 +120,9 @@ namespace CorvusClient {
 			// btnRefresh
 			// 
 			this->btnRefresh->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRefresh.Image")));
-			this->btnRefresh->Location = System::Drawing::Point(0, 327);
-			this->btnRefresh->Margin = System::Windows::Forms::Padding(4);
+			this->btnRefresh->Location = System::Drawing::Point(0, 266);
 			this->btnRefresh->Name = L"btnRefresh";
-			this->btnRefresh->Size = System::Drawing::Size(195, 53);
+			this->btnRefresh->Size = System::Drawing::Size(146, 43);
 			this->btnRefresh->TabIndex = 1;
 			this->btnRefresh->Text = L"Refresh";
 			this->btnRefresh->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -135,10 +133,9 @@ namespace CorvusClient {
 			// btnConnect
 			// 
 			this->btnConnect->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnConnect.Image")));
-			this->btnConnect->Location = System::Drawing::Point(203, 327);
-			this->btnConnect->Margin = System::Windows::Forms::Padding(4);
+			this->btnConnect->Location = System::Drawing::Point(152, 266);
 			this->btnConnect->Name = L"btnConnect";
-			this->btnConnect->Size = System::Drawing::Size(195, 53);
+			this->btnConnect->Size = System::Drawing::Size(146, 43);
 			this->btnConnect->TabIndex = 2;
 			this->btnConnect->Text = L"Connect";
 			this->btnConnect->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -154,14 +151,14 @@ namespace CorvusClient {
 			// 
 			// frmServers
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(988, 390);
+			this->ClientSize = System::Drawing::Size(741, 317);
 			this->Controls->Add(this->btnConnect);
 			this->Controls->Add(this->btnRefresh);
 			this->Controls->Add(this->lvServers);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->Margin = System::Windows::Forms::Padding(4);
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->MaximizeBox = false;
 			this->Name = L"frmServers";
 			this->Text = L"Serverbrowser";

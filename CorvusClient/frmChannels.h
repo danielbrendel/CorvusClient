@@ -102,9 +102,8 @@ namespace CorvusClient {
 				static_cast<System::Byte>(0)));
 			this->lvChannels->HideSelection = false;
 			this->lvChannels->Location = System::Drawing::Point(0, -1);
-			this->lvChannels->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->lvChannels->Name = L"lvChannels";
-			this->lvChannels->Size = System::Drawing::Size(952, 275);
+			this->lvChannels->Size = System::Drawing::Size(715, 224);
 			this->lvChannels->TabIndex = 0;
 			this->lvChannels->UseCompatibleStateImageBehavior = false;
 			this->lvChannels->View = System::Windows::Forms::View::Details;
@@ -130,10 +129,9 @@ namespace CorvusClient {
 			// btnRefresh
 			// 
 			this->btnRefresh->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRefresh.Image")));
-			this->btnRefresh->Location = System::Drawing::Point(0, 282);
-			this->btnRefresh->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnRefresh->Location = System::Drawing::Point(0, 229);
 			this->btnRefresh->Name = L"btnRefresh";
-			this->btnRefresh->Size = System::Drawing::Size(185, 50);
+			this->btnRefresh->Size = System::Drawing::Size(139, 41);
 			this->btnRefresh->TabIndex = 1;
 			this->btnRefresh->Text = L"Refresh";
 			this->btnRefresh->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -144,10 +142,9 @@ namespace CorvusClient {
 			// btnJoin
 			// 
 			this->btnJoin->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnJoin.Image")));
-			this->btnJoin->Location = System::Drawing::Point(813, 282);
-			this->btnJoin->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnJoin->Location = System::Drawing::Point(610, 229);
 			this->btnJoin->Name = L"btnJoin";
-			this->btnJoin->Size = System::Drawing::Size(139, 50);
+			this->btnJoin->Size = System::Drawing::Size(104, 41);
 			this->btnJoin->TabIndex = 2;
 			this->btnJoin->Text = L"Join";
 			this->btnJoin->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -157,36 +154,37 @@ namespace CorvusClient {
 			// 
 			// txtChannelName
 			// 
-			this->txtChannelName->Location = System::Drawing::Point(627, 282);
-			this->txtChannelName->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->txtChannelName->Location = System::Drawing::Point(470, 229);
 			this->txtChannelName->Name = L"txtChannelName";
-			this->txtChannelName->Size = System::Drawing::Size(179, 22);
+			this->txtChannelName->Size = System::Drawing::Size(135, 20);
 			this->txtChannelName->TabIndex = 3;
 			// 
 			// txtPassword
 			// 
-			this->txtPassword->Location = System::Drawing::Point(625, 311);
-			this->txtPassword->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->txtPassword->Location = System::Drawing::Point(469, 253);
+			this->txtPassword->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->txtPassword->Name = L"txtPassword";
-			this->txtPassword->Size = System::Drawing::Size(180, 22);
+			this->txtPassword->Size = System::Drawing::Size(136, 20);
 			this->txtPassword->TabIndex = 4;
 			this->txtPassword->Text = L"#0";
 			// 
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(560, 286);
+			this->label1->Location = System::Drawing::Point(420, 232);
+			this->label1->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(60, 16);
+			this->label1->Size = System::Drawing::Size(49, 13);
 			this->label1->TabIndex = 5;
 			this->label1->Text = L"Channel:";
 			// 
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(549, 314);
+			this->label2->Location = System::Drawing::Point(412, 255);
+			this->label2->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(71, 16);
+			this->label2->Size = System::Drawing::Size(56, 13);
 			this->label2->TabIndex = 6;
 			this->label2->Text = L"Password:";
 			// 
@@ -197,9 +195,9 @@ namespace CorvusClient {
 			// 
 			// frmChannels
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(953, 343);
+			this->ClientSize = System::Drawing::Size(715, 279);
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
 			this->Controls->Add(this->txtPassword);
@@ -208,7 +206,7 @@ namespace CorvusClient {
 			this->Controls->Add(this->btnRefresh);
 			this->Controls->Add(this->lvChannels);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->MaximizeBox = false;
 			this->Name = L"frmChannels";
 			this->Text = L"Channels";
@@ -261,9 +259,20 @@ namespace CorvusClient {
 	}
 
 	private: System::Void frmChannels_Load(System::Object^ sender, System::EventArgs^ e) {
+		this->Shown += gcnew EventHandler(this, &frmChannels::OnFormShown);
+		this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &frmChannels::OnFormClosing);
 		this->lvChannels->MouseDoubleClick += gcnew MouseEventHandler(this, &frmChannels::lvChannels_MouseDoubleClick);
 
 		this->CenterToScreen();
+	}
+	private: System::Void OnFormShown(System::Object^ sender, System::EventArgs^ e) {
+		this->btnRefresh->PerformClick();
+	}
+	private: System::Void OnFormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
+		if (e->CloseReason == CloseReason::UserClosing) {
+			e->Cancel = true;
+			this->Hide();
+		}
 	}
 	private: System::Void btnJoin_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->JoinChannel(this->txtChannelName->Text, this->txtPassword->Text);

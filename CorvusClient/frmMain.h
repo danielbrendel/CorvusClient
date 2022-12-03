@@ -79,6 +79,26 @@ namespace CorvusClient {
 	private: System::Windows::Forms::ToolStripMenuItem^ banToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton8;
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton11;
+	private: System::Windows::Forms::MenuStrip^ menuStrip1;
+	private: System::Windows::Forms::ToolStripMenuItem^ connectionToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ serverbrowserToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ connectToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ disconnectToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ chatToolStripMenuItem1;
+	private: System::Windows::Forms::ToolStripMenuItem^ channelsToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ privateConversationToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ adminToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ authenticateToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ kickUserToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ banUserToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ settingsToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ editToolStripMenuItem;
+
+	private: System::Windows::Forms::ToolStripMenuItem^ helpToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ aboutToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ homepageToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripSeparator^ toolStripMenuItem2;
+	private: System::Windows::Forms::ToolStripSeparator^ toolStripMenuItem3;
 	private: System::ComponentModel::IContainer^ components;
 
 	private:
@@ -124,9 +144,29 @@ namespace CorvusClient {
 			this->banToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->tmrListen = (gcnew System::Windows::Forms::Timer(this->components));
 			this->tmrPing = (gcnew System::Windows::Forms::Timer(this->components));
+			this->menuStrip1 = (gcnew System::Windows::Forms::MenuStrip());
+			this->connectionToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->serverbrowserToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->toolStripMenuItem2 = (gcnew System::Windows::Forms::ToolStripSeparator());
+			this->connectToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->disconnectToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->chatToolStripMenuItem1 = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->channelsToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->privateConversationToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->adminToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->authenticateToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->toolStripMenuItem3 = (gcnew System::Windows::Forms::ToolStripSeparator());
+			this->kickUserToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->banUserToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->settingsToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->editToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->helpToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->aboutToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->homepageToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->toolStrip1->SuspendLayout();
 			this->statusStrip1->SuspendLayout();
 			this->ctxUser->SuspendLayout();
+			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// toolStrip1
@@ -140,9 +180,9 @@ namespace CorvusClient {
 					this->toolStripButton7, this->toolStripButton11
 			});
 			this->toolStrip1->LayoutStyle = System::Windows::Forms::ToolStripLayoutStyle::HorizontalStackWithOverflow;
-			this->toolStrip1->Location = System::Drawing::Point(0, 0);
+			this->toolStrip1->Location = System::Drawing::Point(0, 24);
 			this->toolStrip1->Name = L"toolStrip1";
-			this->toolStrip1->Size = System::Drawing::Size(1296, 70);
+			this->toolStrip1->Size = System::Drawing::Size(972, 57);
 			this->toolStrip1->TabIndex = 0;
 			this->toolStrip1->Text = L"toolStrip1";
 			// 
@@ -152,6 +192,7 @@ namespace CorvusClient {
 			this->toolStripButton1->DisplayStyle = System::Windows::Forms::ToolStripItemDisplayStyle::Image;
 			this->toolStripButton1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton1.Image")));
 			this->toolStripButton1->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton1->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton1->Name = L"toolStripButton1";
 			this->toolStripButton1->Size = System::Drawing::Size(32, 32);
 			this->toolStripButton1->Text = L"Servers...";
@@ -162,8 +203,9 @@ namespace CorvusClient {
 			this->toolStripButton9->DisplayStyle = System::Windows::Forms::ToolStripItemDisplayStyle::Image;
 			this->toolStripButton9->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton9.Image")));
 			this->toolStripButton9->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton9->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton9->Name = L"toolStripButton9";
-			this->toolStripButton9->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton9->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton9->Text = L"Connect";
 			this->toolStripButton9->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton9_Click);
 			// 
@@ -173,15 +215,16 @@ namespace CorvusClient {
 			this->toolStripButton2->Enabled = false;
 			this->toolStripButton2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton2.Image")));
 			this->toolStripButton2->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton2->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton2->Name = L"toolStripButton2";
-			this->toolStripButton2->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton2->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton2->Text = L"Disconnect";
 			this->toolStripButton2->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton2_Click);
 			// 
 			// toolStripSeparator1
 			// 
 			this->toolStripSeparator1->Name = L"toolStripSeparator1";
-			this->toolStripSeparator1->Size = System::Drawing::Size(6, 70);
+			this->toolStripSeparator1->Size = System::Drawing::Size(6, 57);
 			// 
 			// toolStripButton3
 			// 
@@ -189,8 +232,9 @@ namespace CorvusClient {
 			this->toolStripButton3->Enabled = false;
 			this->toolStripButton3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton3.Image")));
 			this->toolStripButton3->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton3->Margin = System::Windows::Forms::Padding(20, 1, 20, 2);
 			this->toolStripButton3->Name = L"toolStripButton3";
-			this->toolStripButton3->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton3->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton3->Text = L"Channels";
 			this->toolStripButton3->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton3_Click);
 			// 
@@ -200,8 +244,9 @@ namespace CorvusClient {
 			this->toolStripButton8->Enabled = false;
 			this->toolStripButton8->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton8.Image")));
 			this->toolStripButton8->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton8->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton8->Name = L"toolStripButton8";
-			this->toolStripButton8->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton8->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton8->Text = L"Chat with user";
 			this->toolStripButton8->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton8_Click);
 			// 
@@ -211,8 +256,9 @@ namespace CorvusClient {
 			this->toolStripButton4->Enabled = false;
 			this->toolStripButton4->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton4.Image")));
 			this->toolStripButton4->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton4->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton4->Name = L"toolStripButton4";
-			this->toolStripButton4->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton4->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton4->Text = L"Auth";
 			this->toolStripButton4->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton4_Click);
 			// 
@@ -222,8 +268,9 @@ namespace CorvusClient {
 			this->toolStripButton5->Enabled = false;
 			this->toolStripButton5->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton5.Image")));
 			this->toolStripButton5->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton5->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton5->Name = L"toolStripButton5";
-			this->toolStripButton5->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton5->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton5->Text = L"Kick user";
 			this->toolStripButton5->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton5_Click);
 			// 
@@ -233,38 +280,41 @@ namespace CorvusClient {
 			this->toolStripButton6->Enabled = false;
 			this->toolStripButton6->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton6.Image")));
 			this->toolStripButton6->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton6->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton6->Name = L"toolStripButton6";
-			this->toolStripButton6->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton6->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton6->Text = L"Ban user";
 			this->toolStripButton6->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton6_Click);
 			// 
 			// toolStripSeparator2
 			// 
 			this->toolStripSeparator2->Name = L"toolStripSeparator2";
-			this->toolStripSeparator2->Size = System::Drawing::Size(6, 70);
+			this->toolStripSeparator2->Size = System::Drawing::Size(6, 57);
 			// 
 			// toolStripButton10
 			// 
 			this->toolStripButton10->DisplayStyle = System::Windows::Forms::ToolStripItemDisplayStyle::Image;
 			this->toolStripButton10->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton10.Image")));
 			this->toolStripButton10->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton10->Margin = System::Windows::Forms::Padding(20, 1, 20, 2);
 			this->toolStripButton10->Name = L"toolStripButton10";
-			this->toolStripButton10->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton10->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton10->Text = L"Settings";
 			this->toolStripButton10->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton10_Click);
 			// 
 			// toolStripSeparator3
 			// 
 			this->toolStripSeparator3->Name = L"toolStripSeparator3";
-			this->toolStripSeparator3->Size = System::Drawing::Size(6, 70);
+			this->toolStripSeparator3->Size = System::Drawing::Size(6, 57);
 			// 
 			// toolStripButton7
 			// 
 			this->toolStripButton7->DisplayStyle = System::Windows::Forms::ToolStripItemDisplayStyle::Image;
 			this->toolStripButton7->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton7.Image")));
 			this->toolStripButton7->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton7->Margin = System::Windows::Forms::Padding(20, 1, 20, 2);
 			this->toolStripButton7->Name = L"toolStripButton7";
-			this->toolStripButton7->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton7->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton7->Text = L"About";
 			this->toolStripButton7->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton7_Click);
 			// 
@@ -273,31 +323,30 @@ namespace CorvusClient {
 			this->toolStripButton11->DisplayStyle = System::Windows::Forms::ToolStripItemDisplayStyle::Image;
 			this->toolStripButton11->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"toolStripButton11.Image")));
 			this->toolStripButton11->ImageTransparentColor = System::Drawing::Color::Magenta;
+			this->toolStripButton11->Margin = System::Windows::Forms::Padding(0, 1, 20, 2);
 			this->toolStripButton11->Name = L"toolStripButton11";
-			this->toolStripButton11->Size = System::Drawing::Size(36, 67);
+			this->toolStripButton11->Size = System::Drawing::Size(36, 54);
 			this->toolStripButton11->Text = L"Web";
 			this->toolStripButton11->Click += gcnew System::EventHandler(this, &frmMain::toolStripButton11_Click);
 			// 
 			// rtbChat
 			// 
-			this->rtbChat->BackColor = System::Drawing::Color::Gainsboro;
-			this->rtbChat->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->rtbChat->BackColor = System::Drawing::Color::White;
+			this->rtbChat->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->rtbChat->Location = System::Drawing::Point(0, 74);
-			this->rtbChat->Margin = System::Windows::Forms::Padding(4);
+			this->rtbChat->Location = System::Drawing::Point(0, 84);
 			this->rtbChat->Name = L"rtbChat";
 			this->rtbChat->ReadOnly = true;
-			this->rtbChat->Size = System::Drawing::Size(1100, 469);
+			this->rtbChat->Size = System::Drawing::Size(826, 341);
 			this->rtbChat->TabIndex = 1;
 			this->rtbChat->Text = L"";
 			// 
 			// statusStrip1
 			// 
 			this->statusStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->lblConnection });
-			this->statusStrip1->Location = System::Drawing::Point(0, 579);
+			this->statusStrip1->Location = System::Drawing::Point(0, 466);
 			this->statusStrip1->Name = L"statusStrip1";
-			this->statusStrip1->Padding = System::Windows::Forms::Padding(1, 0, 19, 0);
-			this->statusStrip1->Size = System::Drawing::Size(1296, 22);
+			this->statusStrip1->Size = System::Drawing::Size(972, 22);
 			this->statusStrip1->TabIndex = 2;
 			this->statusStrip1->Text = L"statusStrip1";
 			// 
@@ -309,28 +358,28 @@ namespace CorvusClient {
 			// 
 			// txtMessage
 			// 
-			this->txtMessage->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->txtMessage->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->txtMessage->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtMessage->Location = System::Drawing::Point(0, 541);
-			this->txtMessage->Margin = System::Windows::Forms::Padding(4);
+			this->txtMessage->Location = System::Drawing::Point(0, 424);
 			this->txtMessage->Multiline = true;
 			this->txtMessage->Name = L"txtMessage";
-			this->txtMessage->Size = System::Drawing::Size(1100, 24);
+			this->txtMessage->Size = System::Drawing::Size(972, 36);
 			this->txtMessage->TabIndex = 3;
 			// 
 			// lbUsers
 			// 
-			this->lbUsers->BackColor = System::Drawing::Color::Gainsboro;
+			this->lbUsers->BackColor = System::Drawing::Color::White;
 			this->lbUsers->ContextMenuStrip = this->ctxUser;
-			this->lbUsers->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lbUsers->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lbUsers->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lbUsers->FormattingEnabled = true;
-			this->lbUsers->ItemHeight = 18;
-			this->lbUsers->Location = System::Drawing::Point(1096, 74);
-			this->lbUsers->Margin = System::Windows::Forms::Padding(4);
+			this->lbUsers->IntegralHeight = false;
+			this->lbUsers->ItemHeight = 19;
+			this->lbUsers->Location = System::Drawing::Point(821, 84);
 			this->lbUsers->Name = L"lbUsers";
-			this->lbUsers->Size = System::Drawing::Size(200, 508);
+			this->lbUsers->Size = System::Drawing::Size(151, 341);
 			this->lbUsers->TabIndex = 4;
 			// 
 			// ctxUser
@@ -386,19 +435,172 @@ namespace CorvusClient {
 			this->tmrPing->Interval = 12000;
 			this->tmrPing->Tick += gcnew System::EventHandler(this, &frmMain::tmrPing_Tick);
 			// 
+			// menuStrip1
+			// 
+			this->menuStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(5) {
+				this->connectionToolStripMenuItem,
+					this->chatToolStripMenuItem1, this->adminToolStripMenuItem, this->settingsToolStripMenuItem, this->helpToolStripMenuItem
+			});
+			this->menuStrip1->Location = System::Drawing::Point(0, 0);
+			this->menuStrip1->Name = L"menuStrip1";
+			this->menuStrip1->Size = System::Drawing::Size(972, 24);
+			this->menuStrip1->TabIndex = 5;
+			this->menuStrip1->Text = L"menuStrip1";
+			// 
+			// connectionToolStripMenuItem
+			// 
+			this->connectionToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(4) {
+				this->serverbrowserToolStripMenuItem,
+					this->toolStripMenuItem2, this->connectToolStripMenuItem, this->disconnectToolStripMenuItem
+			});
+			this->connectionToolStripMenuItem->Name = L"connectionToolStripMenuItem";
+			this->connectionToolStripMenuItem->Size = System::Drawing::Size(81, 20);
+			this->connectionToolStripMenuItem->Text = L"Connection";
+			// 
+			// serverbrowserToolStripMenuItem
+			// 
+			this->serverbrowserToolStripMenuItem->Name = L"serverbrowserToolStripMenuItem";
+			this->serverbrowserToolStripMenuItem->Size = System::Drawing::Size(133, 22);
+			this->serverbrowserToolStripMenuItem->Text = L"Servers...";
+			this->serverbrowserToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::serverbrowserToolStripMenuItem_Click);
+			// 
+			// toolStripMenuItem2
+			// 
+			this->toolStripMenuItem2->Name = L"toolStripMenuItem2";
+			this->toolStripMenuItem2->Size = System::Drawing::Size(130, 6);
+			// 
+			// connectToolStripMenuItem
+			// 
+			this->connectToolStripMenuItem->Name = L"connectToolStripMenuItem";
+			this->connectToolStripMenuItem->Size = System::Drawing::Size(133, 22);
+			this->connectToolStripMenuItem->Text = L"Connect...";
+			this->connectToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::connectToolStripMenuItem_Click);
+			// 
+			// disconnectToolStripMenuItem
+			// 
+			this->disconnectToolStripMenuItem->Enabled = false;
+			this->disconnectToolStripMenuItem->Name = L"disconnectToolStripMenuItem";
+			this->disconnectToolStripMenuItem->Size = System::Drawing::Size(133, 22);
+			this->disconnectToolStripMenuItem->Text = L"Disconnect";
+			this->disconnectToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::disconnectToolStripMenuItem_Click);
+			// 
+			// chatToolStripMenuItem1
+			// 
+			this->chatToolStripMenuItem1->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
+				this->channelsToolStripMenuItem,
+					this->privateConversationToolStripMenuItem
+			});
+			this->chatToolStripMenuItem1->Name = L"chatToolStripMenuItem1";
+			this->chatToolStripMenuItem1->Size = System::Drawing::Size(44, 20);
+			this->chatToolStripMenuItem1->Text = L"Chat";
+			// 
+			// channelsToolStripMenuItem
+			// 
+			this->channelsToolStripMenuItem->Enabled = false;
+			this->channelsToolStripMenuItem->Name = L"channelsToolStripMenuItem";
+			this->channelsToolStripMenuItem->Size = System::Drawing::Size(144, 22);
+			this->channelsToolStripMenuItem->Text = L"Channels...";
+			this->channelsToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::channelsToolStripMenuItem_Click);
+			// 
+			// privateConversationToolStripMenuItem
+			// 
+			this->privateConversationToolStripMenuItem->Enabled = false;
+			this->privateConversationToolStripMenuItem->Name = L"privateConversationToolStripMenuItem";
+			this->privateConversationToolStripMenuItem->Size = System::Drawing::Size(144, 22);
+			this->privateConversationToolStripMenuItem->Text = L"Conversation";
+			this->privateConversationToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::privateConversationToolStripMenuItem_Click);
+			// 
+			// adminToolStripMenuItem
+			// 
+			this->adminToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(4) {
+				this->authenticateToolStripMenuItem,
+					this->toolStripMenuItem3, this->kickUserToolStripMenuItem, this->banUserToolStripMenuItem
+			});
+			this->adminToolStripMenuItem->Name = L"adminToolStripMenuItem";
+			this->adminToolStripMenuItem->Size = System::Drawing::Size(55, 20);
+			this->adminToolStripMenuItem->Text = L"Admin";
+			// 
+			// authenticateToolStripMenuItem
+			// 
+			this->authenticateToolStripMenuItem->Enabled = false;
+			this->authenticateToolStripMenuItem->Name = L"authenticateToolStripMenuItem";
+			this->authenticateToolStripMenuItem->Size = System::Drawing::Size(142, 22);
+			this->authenticateToolStripMenuItem->Text = L"Authenticate";
+			this->authenticateToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::authenticateToolStripMenuItem_Click);
+			// 
+			// toolStripMenuItem3
+			// 
+			this->toolStripMenuItem3->Name = L"toolStripMenuItem3";
+			this->toolStripMenuItem3->Size = System::Drawing::Size(139, 6);
+			// 
+			// kickUserToolStripMenuItem
+			// 
+			this->kickUserToolStripMenuItem->Enabled = false;
+			this->kickUserToolStripMenuItem->Name = L"kickUserToolStripMenuItem";
+			this->kickUserToolStripMenuItem->Size = System::Drawing::Size(142, 22);
+			this->kickUserToolStripMenuItem->Text = L"Kick user";
+			this->kickUserToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::kickUserToolStripMenuItem_Click);
+			// 
+			// banUserToolStripMenuItem
+			// 
+			this->banUserToolStripMenuItem->Enabled = false;
+			this->banUserToolStripMenuItem->Name = L"banUserToolStripMenuItem";
+			this->banUserToolStripMenuItem->Size = System::Drawing::Size(142, 22);
+			this->banUserToolStripMenuItem->Text = L"Ban user";
+			this->banUserToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::banUserToolStripMenuItem_Click);
+			// 
+			// settingsToolStripMenuItem
+			// 
+			this->settingsToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->editToolStripMenuItem });
+			this->settingsToolStripMenuItem->Name = L"settingsToolStripMenuItem";
+			this->settingsToolStripMenuItem->Size = System::Drawing::Size(61, 20);
+			this->settingsToolStripMenuItem->Text = L"Settings";
+			// 
+			// editToolStripMenuItem
+			// 
+			this->editToolStripMenuItem->Name = L"editToolStripMenuItem";
+			this->editToolStripMenuItem->Size = System::Drawing::Size(94, 22);
+			this->editToolStripMenuItem->Text = L"Edit";
+			this->editToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::editToolStripMenuItem_Click);
+			// 
+			// helpToolStripMenuItem
+			// 
+			this->helpToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
+				this->aboutToolStripMenuItem,
+					this->homepageToolStripMenuItem
+			});
+			this->helpToolStripMenuItem->Name = L"helpToolStripMenuItem";
+			this->helpToolStripMenuItem->Size = System::Drawing::Size(44, 20);
+			this->helpToolStripMenuItem->Text = L"Help";
+			// 
+			// aboutToolStripMenuItem
+			// 
+			this->aboutToolStripMenuItem->Name = L"aboutToolStripMenuItem";
+			this->aboutToolStripMenuItem->Size = System::Drawing::Size(133, 22);
+			this->aboutToolStripMenuItem->Text = L"About";
+			this->aboutToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::aboutToolStripMenuItem_Click);
+			// 
+			// homepageToolStripMenuItem
+			// 
+			this->homepageToolStripMenuItem->Name = L"homepageToolStripMenuItem";
+			this->homepageToolStripMenuItem->Size = System::Drawing::Size(133, 22);
+			this->homepageToolStripMenuItem->Text = L"Homepage";
+			this->homepageToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::homepageToolStripMenuItem_Click);
+			// 
 			// frmMain
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(1296, 601);
+			this->ClientSize = System::Drawing::Size(972, 488);
 			this->Controls->Add(this->lbUsers);
 			this->Controls->Add(this->txtMessage);
 			this->Controls->Add(this->statusStrip1);
 			this->Controls->Add(this->rtbChat);
 			this->Controls->Add(this->toolStrip1);
+			this->Controls->Add(this->menuStrip1);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
-			this->Margin = System::Windows::Forms::Padding(4);
+			this->MainMenuStrip = this->menuStrip1;
 			this->MaximizeBox = false;
 			this->Name = L"frmMain";
 			this->Text = L"CorvusClient";
@@ -408,6 +610,8 @@ namespace CorvusClient {
 			this->statusStrip1->ResumeLayout(false);
 			this->statusStrip1->PerformLayout();
 			this->ctxUser->ResumeLayout(false);
+			this->menuStrip1->ResumeLayout(false);
+			this->menuStrip1->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -477,6 +681,10 @@ namespace CorvusClient {
 		this->toolStripButton8->Enabled = true;
 		this->chatToolStripMenuItem->Enabled = true;
 		this->whoisToolStripMenuItem->Enabled = true;
+		this->disconnectToolStripMenuItem->Enabled = true;
+		this->channelsToolStripMenuItem->Enabled = true;
+		this->privateConversationToolStripMenuItem->Enabled = true;
+		this->authenticateToolStripMenuItem->Enabled = true;
 
 		return true;
 	}
@@ -504,6 +712,12 @@ namespace CorvusClient {
 		this->whoisToolStripMenuItem->Enabled = false;
 		this->kickToolStripMenuItem->Enabled = false;
 		this->banToolStripMenuItem->Enabled = false;
+		this->disconnectToolStripMenuItem->Enabled = false;
+		this->channelsToolStripMenuItem->Enabled = false;
+		this->privateConversationToolStripMenuItem->Enabled = false;
+		this->authenticateToolStripMenuItem->Enabled = false;
+		this->kickUserToolStripMenuItem->Enabled = false;
+		this->banUserToolStripMenuItem->Enabled = false;
 
 		this->lbUsers->Items->Clear();
 
@@ -519,6 +733,8 @@ namespace CorvusClient {
 		this->toolStripButton6->Enabled = true;
 		this->kickToolStripMenuItem->Enabled = true;
 		this->banToolStripMenuItem->Enabled = true;
+		this->kickUserToolStripMenuItem->Enabled = true;
+		this->banUserToolStripMenuItem->Enabled = true;
 	}
 
 	private: System::Void WriteToChat(System::String^ szText, Color color) {
@@ -623,6 +839,8 @@ namespace CorvusClient {
 		this->CenterToScreen();
 		this->LoadSettings();
 		this->LoadLastServ();
+
+		this->ActiveControl = this->txtMessage;
 	}
 	private: System::Void OnFormShown(System::Object^ sender, System::EventArgs^ e) {
 		if (this->bReconnectLast) {
@@ -803,7 +1021,7 @@ namespace CorvusClient {
 				array<System::String^>^ szMotd = (gcnew System::String(ptr))->Split(0x04);
 
 				for each (auto line in szMotd) {
-					this->WriteToChat(line, Color::Gray);
+					this->WriteToChat(line, System::Drawing::Color::FromArgb(100, 100, 100));
 				}
 
 				chanjoin_s joinchan;
@@ -1314,6 +1532,39 @@ namespace CorvusClient {
 	}
 	private: System::Void toolStripButton11_Click(System::Object^ sender, System::EventArgs^ e) {
 		System::Diagnostics::Process::Start("https://github.com/danielbrendel");
+	}
+	private: System::Void privateConversationToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton8_Click(sender, e);
+	}
+	private: System::Void serverbrowserToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton1_Click(sender, e);
+	}
+	private: System::Void connectToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton9_Click(sender, e);
+	}
+	private: System::Void disconnectToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton2_Click(sender, e);
+	}
+	private: System::Void channelsToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton3_Click(sender, e);
+	}
+	private: System::Void authenticateToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton4_Click(sender, e);
+	}
+	private: System::Void kickUserToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton5_Click(sender, e);
+	}
+	private: System::Void banUserToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton6_Click(sender, e);
+	}
+	private: System::Void editToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton10_Click(sender, e);
+	}
+	private: System::Void aboutToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton7_Click(sender, e);
+	}
+	private: System::Void homepageToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->toolStripButton11_Click(sender, e);
 	}
 };
 }

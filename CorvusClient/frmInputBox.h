@@ -100,6 +100,7 @@ namespace CorvusClient {
 			this->Controls->Add(this->btnOk);
 			this->Controls->Add(this->txtInput);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->MaximizeBox = false;
 			this->Name = L"frmInputBox";
 			this->Text = L"Input text";

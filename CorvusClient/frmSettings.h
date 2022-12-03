@@ -86,6 +86,8 @@ namespace CorvusClient {
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmSettings::typeid));
 			this->tabControl1 = (gcnew System::Windows::Forms::TabControl());
 			this->tabPage1 = (gcnew System::Windows::Forms::TabPage());
+			this->groupBox9 = (gcnew System::Windows::Forms::GroupBox());
+			this->txtQuitMessage = (gcnew System::Windows::Forms::TextBox());
 			this->groupBox8 = (gcnew System::Windows::Forms::GroupBox());
 			this->txtFullname = (gcnew System::Windows::Forms::TextBox());
 			this->groupBox7 = (gcnew System::Windows::Forms::GroupBox());
@@ -106,10 +108,9 @@ namespace CorvusClient {
 			this->txtMSAddress = (gcnew System::Windows::Forms::TextBox());
 			this->btnSave = (gcnew System::Windows::Forms::Button());
 			this->btnClose = (gcnew System::Windows::Forms::Button());
-			this->groupBox9 = (gcnew System::Windows::Forms::GroupBox());
-			this->txtQuitMessage = (gcnew System::Windows::Forms::TextBox());
 			this->tabControl1->SuspendLayout();
 			this->tabPage1->SuspendLayout();
+			this->groupBox9->SuspendLayout();
 			this->groupBox8->SuspendLayout();
 			this->groupBox7->SuspendLayout();
 			this->groupBox6->SuspendLayout();
@@ -119,18 +120,16 @@ namespace CorvusClient {
 			this->tabPage2->SuspendLayout();
 			this->groupBox5->SuspendLayout();
 			this->groupBox4->SuspendLayout();
-			this->groupBox9->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// tabControl1
 			// 
 			this->tabControl1->Controls->Add(this->tabPage1);
 			this->tabControl1->Controls->Add(this->tabPage2);
-			this->tabControl1->Location = System::Drawing::Point(4, 1);
-			this->tabControl1->Margin = System::Windows::Forms::Padding(4);
+			this->tabControl1->Location = System::Drawing::Point(3, 1);
 			this->tabControl1->Name = L"tabControl1";
 			this->tabControl1->SelectedIndex = 0;
-			this->tabControl1->Size = System::Drawing::Size(836, 382);
+			this->tabControl1->Size = System::Drawing::Size(627, 310);
 			this->tabControl1->TabIndex = 0;
 			// 
 			// tabPage1
@@ -143,76 +142,97 @@ namespace CorvusClient {
 			this->tabPage1->Controls->Add(this->groupBox3);
 			this->tabPage1->Controls->Add(this->groupBox2);
 			this->tabPage1->Controls->Add(this->groupBox1);
-			this->tabPage1->Location = System::Drawing::Point(4, 25);
-			this->tabPage1->Margin = System::Windows::Forms::Padding(4);
+			this->tabPage1->Location = System::Drawing::Point(4, 22);
 			this->tabPage1->Name = L"tabPage1";
-			this->tabPage1->Padding = System::Windows::Forms::Padding(4);
-			this->tabPage1->Size = System::Drawing::Size(828, 353);
+			this->tabPage1->Padding = System::Windows::Forms::Padding(3, 3, 3, 3);
+			this->tabPage1->Size = System::Drawing::Size(619, 284);
 			this->tabPage1->TabIndex = 0;
 			this->tabPage1->Text = L"User";
 			this->tabPage1->UseVisualStyleBackColor = true;
 			// 
+			// groupBox9
+			// 
+			this->groupBox9->Controls->Add(this->txtQuitMessage);
+			this->groupBox9->Location = System::Drawing::Point(310, 125);
+			this->groupBox9->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox9->Name = L"groupBox9";
+			this->groupBox9->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox9->Size = System::Drawing::Size(301, 54);
+			this->groupBox9->TabIndex = 7;
+			this->groupBox9->TabStop = false;
+			this->groupBox9->Text = L"Quit message";
+			// 
+			// txtQuitMessage
+			// 
+			this->txtQuitMessage->Location = System::Drawing::Point(9, 17);
+			this->txtQuitMessage->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->txtQuitMessage->Name = L"txtQuitMessage";
+			this->txtQuitMessage->Size = System::Drawing::Size(281, 20);
+			this->txtQuitMessage->TabIndex = 0;
+			// 
 			// groupBox8
 			// 
 			this->groupBox8->Controls->Add(this->txtFullname);
-			this->groupBox8->Location = System::Drawing::Point(413, 8);
+			this->groupBox8->Location = System::Drawing::Point(310, 6);
+			this->groupBox8->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->groupBox8->Name = L"groupBox8";
-			this->groupBox8->Size = System::Drawing::Size(401, 66);
+			this->groupBox8->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox8->Size = System::Drawing::Size(301, 54);
 			this->groupBox8->TabIndex = 6;
 			this->groupBox8->TabStop = false;
 			this->groupBox8->Text = L"Full name";
 			// 
 			// txtFullname
 			// 
-			this->txtFullname->Location = System::Drawing::Point(12, 22);
+			this->txtFullname->Location = System::Drawing::Point(9, 18);
+			this->txtFullname->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->txtFullname->Name = L"txtFullname";
-			this->txtFullname->Size = System::Drawing::Size(373, 22);
+			this->txtFullname->Size = System::Drawing::Size(281, 20);
 			this->txtFullname->TabIndex = 0;
 			// 
 			// groupBox7
 			// 
 			this->groupBox7->Controls->Add(this->txtEmail);
-			this->groupBox7->Location = System::Drawing::Point(7, 154);
+			this->groupBox7->Location = System::Drawing::Point(5, 125);
+			this->groupBox7->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->groupBox7->Name = L"groupBox7";
-			this->groupBox7->Size = System::Drawing::Size(398, 66);
+			this->groupBox7->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox7->Size = System::Drawing::Size(298, 54);
 			this->groupBox7->TabIndex = 5;
 			this->groupBox7->TabStop = false;
 			this->groupBox7->Text = L"E-Mail";
 			// 
 			// txtEmail
 			// 
-			this->txtEmail->Location = System::Drawing::Point(9, 21);
+			this->txtEmail->Location = System::Drawing::Point(7, 17);
+			this->txtEmail->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->txtEmail->Name = L"txtEmail";
-			this->txtEmail->Size = System::Drawing::Size(373, 22);
+			this->txtEmail->Size = System::Drawing::Size(281, 20);
 			this->txtEmail->TabIndex = 0;
 			// 
 			// groupBox6
 			// 
 			this->groupBox6->Controls->Add(this->txtDefaultChan);
-			this->groupBox6->Location = System::Drawing::Point(7, 274);
-			this->groupBox6->Margin = System::Windows::Forms::Padding(4);
+			this->groupBox6->Location = System::Drawing::Point(5, 223);
 			this->groupBox6->Name = L"groupBox6";
-			this->groupBox6->Padding = System::Windows::Forms::Padding(4);
-			this->groupBox6->Size = System::Drawing::Size(397, 66);
+			this->groupBox6->Size = System::Drawing::Size(298, 54);
 			this->groupBox6->TabIndex = 4;
 			this->groupBox6->TabStop = false;
 			this->groupBox6->Text = L"Default channel";
 			// 
 			// txtDefaultChan
 			// 
-			this->txtDefaultChan->Location = System::Drawing::Point(8, 23);
-			this->txtDefaultChan->Margin = System::Windows::Forms::Padding(4);
+			this->txtDefaultChan->Location = System::Drawing::Point(6, 19);
 			this->txtDefaultChan->Name = L"txtDefaultChan";
-			this->txtDefaultChan->Size = System::Drawing::Size(380, 22);
+			this->txtDefaultChan->Size = System::Drawing::Size(286, 20);
 			this->txtDefaultChan->TabIndex = 0;
 			// 
 			// cbConnectLast
 			// 
 			this->cbConnectLast->AutoSize = true;
-			this->cbConnectLast->Location = System::Drawing::Point(425, 299);
-			this->cbConnectLast->Margin = System::Windows::Forms::Padding(4);
+			this->cbConnectLast->Location = System::Drawing::Point(319, 243);
 			this->cbConnectLast->Name = L"cbConnectLast";
-			this->cbConnectLast->Size = System::Drawing::Size(216, 20);
+			this->cbConnectLast->Size = System::Drawing::Size(179, 17);
 			this->cbConnectLast->TabIndex = 3;
 			this->cbConnectLast->Text = L"Connect to last server on startup";
 			this->cbConnectLast->UseVisualStyleBackColor = true;
@@ -220,72 +240,62 @@ namespace CorvusClient {
 			// groupBox3
 			// 
 			this->groupBox3->Controls->Add(this->txtLocation);
-			this->groupBox3->Location = System::Drawing::Point(413, 81);
-			this->groupBox3->Margin = System::Windows::Forms::Padding(4);
+			this->groupBox3->Location = System::Drawing::Point(310, 66);
 			this->groupBox3->Name = L"groupBox3";
-			this->groupBox3->Padding = System::Windows::Forms::Padding(4);
-			this->groupBox3->Size = System::Drawing::Size(401, 66);
+			this->groupBox3->Size = System::Drawing::Size(301, 54);
 			this->groupBox3->TabIndex = 2;
 			this->groupBox3->TabStop = false;
 			this->groupBox3->Text = L"Location";
 			// 
 			// txtLocation
 			// 
-			this->txtLocation->Location = System::Drawing::Point(12, 23);
-			this->txtLocation->Margin = System::Windows::Forms::Padding(4);
+			this->txtLocation->Location = System::Drawing::Point(9, 19);
 			this->txtLocation->Name = L"txtLocation";
-			this->txtLocation->Size = System::Drawing::Size(373, 22);
+			this->txtLocation->Size = System::Drawing::Size(281, 20);
 			this->txtLocation->TabIndex = 0;
 			// 
 			// groupBox2
 			// 
 			this->groupBox2->Controls->Add(this->txtClantag);
-			this->groupBox2->Location = System::Drawing::Point(4, 81);
-			this->groupBox2->Margin = System::Windows::Forms::Padding(4);
+			this->groupBox2->Location = System::Drawing::Point(3, 66);
 			this->groupBox2->Name = L"groupBox2";
-			this->groupBox2->Padding = System::Windows::Forms::Padding(4);
-			this->groupBox2->Size = System::Drawing::Size(401, 66);
+			this->groupBox2->Size = System::Drawing::Size(301, 54);
 			this->groupBox2->TabIndex = 1;
 			this->groupBox2->TabStop = false;
 			this->groupBox2->Text = L"Clantag";
 			// 
 			// txtClantag
 			// 
-			this->txtClantag->Location = System::Drawing::Point(12, 23);
-			this->txtClantag->Margin = System::Windows::Forms::Padding(4);
+			this->txtClantag->Location = System::Drawing::Point(9, 19);
 			this->txtClantag->Name = L"txtClantag";
-			this->txtClantag->Size = System::Drawing::Size(373, 22);
+			this->txtClantag->Size = System::Drawing::Size(281, 20);
 			this->txtClantag->TabIndex = 0;
 			// 
 			// groupBox1
 			// 
 			this->groupBox1->Controls->Add(this->txtUsername);
-			this->groupBox1->Location = System::Drawing::Point(8, 7);
-			this->groupBox1->Margin = System::Windows::Forms::Padding(4);
+			this->groupBox1->Location = System::Drawing::Point(6, 6);
 			this->groupBox1->Name = L"groupBox1";
-			this->groupBox1->Padding = System::Windows::Forms::Padding(4);
-			this->groupBox1->Size = System::Drawing::Size(397, 66);
+			this->groupBox1->Size = System::Drawing::Size(298, 54);
 			this->groupBox1->TabIndex = 0;
 			this->groupBox1->TabStop = false;
 			this->groupBox1->Text = L"Name";
 			// 
 			// txtUsername
 			// 
-			this->txtUsername->Location = System::Drawing::Point(8, 23);
-			this->txtUsername->Margin = System::Windows::Forms::Padding(4);
+			this->txtUsername->Location = System::Drawing::Point(6, 19);
 			this->txtUsername->Name = L"txtUsername";
-			this->txtUsername->Size = System::Drawing::Size(373, 22);
+			this->txtUsername->Size = System::Drawing::Size(281, 20);
 			this->txtUsername->TabIndex = 0;
 			// 
 			// tabPage2
 			// 
 			this->tabPage2->Controls->Add(this->groupBox5);
 			this->tabPage2->Controls->Add(this->groupBox4);
-			this->tabPage2->Location = System::Drawing::Point(4, 25);
-			this->tabPage2->Margin = System::Windows::Forms::Padding(4);
+			this->tabPage2->Location = System::Drawing::Point(4, 22);
 			this->tabPage2->Name = L"tabPage2";
-			this->tabPage2->Padding = System::Windows::Forms::Padding(4);
-			this->tabPage2->Size = System::Drawing::Size(828, 353);
+			this->tabPage2->Padding = System::Windows::Forms::Padding(3, 3, 3, 3);
+			this->tabPage2->Size = System::Drawing::Size(619, 284);
 			this->tabPage2->TabIndex = 1;
 			this->tabPage2->Text = L"Masterserver";
 			this->tabPage2->UseVisualStyleBackColor = true;
@@ -293,50 +303,43 @@ namespace CorvusClient {
 			// groupBox5
 			// 
 			this->groupBox5->Controls->Add(this->txtMSPort);
-			this->groupBox5->Location = System::Drawing::Point(8, 81);
-			this->groupBox5->Margin = System::Windows::Forms::Padding(4);
+			this->groupBox5->Location = System::Drawing::Point(6, 66);
 			this->groupBox5->Name = L"groupBox5";
-			this->groupBox5->Padding = System::Windows::Forms::Padding(4);
-			this->groupBox5->Size = System::Drawing::Size(401, 66);
+			this->groupBox5->Size = System::Drawing::Size(301, 54);
 			this->groupBox5->TabIndex = 1;
 			this->groupBox5->TabStop = false;
 			this->groupBox5->Text = L"Port";
 			// 
 			// txtMSPort
 			// 
-			this->txtMSPort->Location = System::Drawing::Point(8, 23);
-			this->txtMSPort->Margin = System::Windows::Forms::Padding(4);
+			this->txtMSPort->Location = System::Drawing::Point(6, 19);
 			this->txtMSPort->Name = L"txtMSPort";
-			this->txtMSPort->Size = System::Drawing::Size(373, 22);
+			this->txtMSPort->Size = System::Drawing::Size(281, 20);
 			this->txtMSPort->TabIndex = 0;
 			// 
 			// groupBox4
 			// 
 			this->groupBox4->Controls->Add(this->txtMSAddress);
-			this->groupBox4->Location = System::Drawing::Point(8, 7);
-			this->groupBox4->Margin = System::Windows::Forms::Padding(4);
+			this->groupBox4->Location = System::Drawing::Point(6, 6);
 			this->groupBox4->Name = L"groupBox4";
-			this->groupBox4->Padding = System::Windows::Forms::Padding(4);
-			this->groupBox4->Size = System::Drawing::Size(401, 66);
+			this->groupBox4->Size = System::Drawing::Size(301, 54);
 			this->groupBox4->TabIndex = 0;
 			this->groupBox4->TabStop = false;
 			this->groupBox4->Text = L"Address";
 			// 
 			// txtMSAddress
 			// 
-			this->txtMSAddress->Location = System::Drawing::Point(8, 23);
-			this->txtMSAddress->Margin = System::Windows::Forms::Padding(4);
+			this->txtMSAddress->Location = System::Drawing::Point(6, 19);
 			this->txtMSAddress->Name = L"txtMSAddress";
-			this->txtMSAddress->Size = System::Drawing::Size(373, 22);
+			this->txtMSAddress->Size = System::Drawing::Size(281, 20);
 			this->txtMSAddress->TabIndex = 0;
 			// 
 			// btnSave
 			// 
 			this->btnSave->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnSave.Image")));
-			this->btnSave->Location = System::Drawing::Point(7, 391);
-			this->btnSave->Margin = System::Windows::Forms::Padding(4);
+			this->btnSave->Location = System::Drawing::Point(5, 318);
 			this->btnSave->Name = L"btnSave";
-			this->btnSave->Size = System::Drawing::Size(185, 48);
+			this->btnSave->Size = System::Drawing::Size(139, 39);
 			this->btnSave->TabIndex = 1;
 			this->btnSave->Text = L"Save";
 			this->btnSave->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -347,10 +350,9 @@ namespace CorvusClient {
 			// btnClose
 			// 
 			this->btnClose->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnClose.Image")));
-			this->btnClose->Location = System::Drawing::Point(200, 392);
-			this->btnClose->Margin = System::Windows::Forms::Padding(4);
+			this->btnClose->Location = System::Drawing::Point(150, 318);
 			this->btnClose->Name = L"btnClose";
-			this->btnClose->Size = System::Drawing::Size(197, 47);
+			this->btnClose->Size = System::Drawing::Size(148, 38);
 			this->btnClose->TabIndex = 2;
 			this->btnClose->Text = L"Close";
 			this->btnClose->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -358,38 +360,23 @@ namespace CorvusClient {
 			this->btnClose->UseVisualStyleBackColor = true;
 			this->btnClose->Click += gcnew System::EventHandler(this, &frmSettings::btnClose_Click);
 			// 
-			// groupBox9
-			// 
-			this->groupBox9->Controls->Add(this->txtQuitMessage);
-			this->groupBox9->Location = System::Drawing::Point(413, 154);
-			this->groupBox9->Name = L"groupBox9";
-			this->groupBox9->Size = System::Drawing::Size(401, 66);
-			this->groupBox9->TabIndex = 7;
-			this->groupBox9->TabStop = false;
-			this->groupBox9->Text = L"Quit message";
-			// 
-			// txtQuitMessage
-			// 
-			this->txtQuitMessage->Location = System::Drawing::Point(12, 21);
-			this->txtQuitMessage->Name = L"txtQuitMessage";
-			this->txtQuitMessage->Size = System::Drawing::Size(373, 22);
-			this->txtQuitMessage->TabIndex = 0;
-			// 
 			// frmSettings
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(856, 448);
+			this->ClientSize = System::Drawing::Size(642, 364);
 			this->Controls->Add(this->btnClose);
 			this->Controls->Add(this->btnSave);
 			this->Controls->Add(this->tabControl1);
-			this->Margin = System::Windows::Forms::Padding(4);
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"frmSettings";
 			this->Text = L"Settings";
 			this->Load += gcnew System::EventHandler(this, &frmSettings::frmSettings_Load);
 			this->tabControl1->ResumeLayout(false);
 			this->tabPage1->ResumeLayout(false);
 			this->tabPage1->PerformLayout();
+			this->groupBox9->ResumeLayout(false);
+			this->groupBox9->PerformLayout();
 			this->groupBox8->ResumeLayout(false);
 			this->groupBox8->PerformLayout();
 			this->groupBox7->ResumeLayout(false);
@@ -407,8 +394,6 @@ namespace CorvusClient {
 			this->groupBox5->PerformLayout();
 			this->groupBox4->ResumeLayout(false);
 			this->groupBox4->PerformLayout();
-			this->groupBox9->ResumeLayout(false);
-			this->groupBox9->PerformLayout();
 			this->ResumeLayout(false);
 
 		}

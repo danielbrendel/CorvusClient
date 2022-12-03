@@ -62,41 +62,46 @@ namespace CorvusClient {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmPrivChat::typeid));
 			this->rtbChat = (gcnew System::Windows::Forms::RichTextBox());
 			this->txtInput = (gcnew System::Windows::Forms::TextBox());
 			this->SuspendLayout();
 			// 
 			// rtbChat
 			// 
-			this->rtbChat->BackColor = System::Drawing::Color::Gainsboro;
-			this->rtbChat->Font = (gcnew System::Drawing::Font(L"Verdana", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->rtbChat->BackColor = System::Drawing::Color::White;
+			this->rtbChat->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->rtbChat->Location = System::Drawing::Point(0, -2);
-			this->rtbChat->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->rtbChat->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->rtbChat->Name = L"rtbChat";
 			this->rtbChat->ReadOnly = true;
-			this->rtbChat->Size = System::Drawing::Size(464, 214);
+			this->rtbChat->Size = System::Drawing::Size(505, 268);
 			this->rtbChat->TabIndex = 0;
 			this->rtbChat->Text = L"";
 			// 
 			// txtInput
 			// 
-			this->txtInput->Location = System::Drawing::Point(0, 218);
-			this->txtInput->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->txtInput->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->txtInput->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->txtInput->Location = System::Drawing::Point(0, 260);
+			this->txtInput->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->txtInput->Multiline = true;
 			this->txtInput->Name = L"txtInput";
-			this->txtInput->Size = System::Drawing::Size(464, 42);
+			this->txtInput->Size = System::Drawing::Size(505, 35);
 			this->txtInput->TabIndex = 1;
 			// 
 			// frmPrivChat
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(464, 261);
+			this->ClientSize = System::Drawing::Size(505, 295);
 			this->Controls->Add(this->txtInput);
 			this->Controls->Add(this->rtbChat);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
+			this->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			this->MaximizeBox = false;
 			this->Name = L"frmPrivChat";
 			this->Text = L"frmPrivChat";

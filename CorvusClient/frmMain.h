@@ -183,7 +183,7 @@ namespace CorvusClient {
 			this->toolStrip1->LayoutStyle = System::Windows::Forms::ToolStripLayoutStyle::HorizontalStackWithOverflow;
 			this->toolStrip1->Location = System::Drawing::Point(0, 24);
 			this->toolStrip1->Name = L"toolStrip1";
-			this->toolStrip1->Size = System::Drawing::Size(972, 57);
+			this->toolStrip1->Size = System::Drawing::Size(700, 57);
 			this->toolStrip1->TabIndex = 0;
 			this->toolStrip1->Text = L"toolStrip1";
 			// 
@@ -334,7 +334,7 @@ namespace CorvusClient {
 			// 
 			this->rtbChat->Location = System::Drawing::Point(0, 84);
 			this->rtbChat->Name = L"rtbChat";
-			this->rtbChat->Size = System::Drawing::Size(826, 341);
+			this->rtbChat->Size = System::Drawing::Size(550, 315);
 			this->rtbChat->TabIndex = 1;
 			this->rtbChat->AllowNavigation = true;
 			this->rtbChat->Navigating += gcnew WebBrowserNavigatingEventHandler(this, &frmMain::rtbChat_Navigating);
@@ -342,9 +342,9 @@ namespace CorvusClient {
 			// statusStrip1
 			// 
 			this->statusStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->lblConnection });
-			this->statusStrip1->Location = System::Drawing::Point(0, 466);
+			this->statusStrip1->Location = System::Drawing::Point(0, 434);
 			this->statusStrip1->Name = L"statusStrip1";
-			this->statusStrip1->Size = System::Drawing::Size(972, 22);
+			this->statusStrip1->Size = System::Drawing::Size(700, 22);
 			this->statusStrip1->TabIndex = 2;
 			this->statusStrip1->Text = L"statusStrip1";
 			// 
@@ -359,10 +359,10 @@ namespace CorvusClient {
 			this->txtMessage->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->txtMessage->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtMessage->Location = System::Drawing::Point(0, 424);
+			this->txtMessage->Location = System::Drawing::Point(0, 398);
 			this->txtMessage->Multiline = true;
 			this->txtMessage->Name = L"txtMessage";
-			this->txtMessage->Size = System::Drawing::Size(972, 36);
+			this->txtMessage->Size = System::Drawing::Size(550, 36);
 			this->txtMessage->TabIndex = 3;
 			// 
 			// lbUsers
@@ -375,9 +375,9 @@ namespace CorvusClient {
 			this->lbUsers->FormattingEnabled = true;
 			this->lbUsers->IntegralHeight = false;
 			this->lbUsers->ItemHeight = 21;
-			this->lbUsers->Location = System::Drawing::Point(821, 84);
+			this->lbUsers->Location = System::Drawing::Point(549, 84);
 			this->lbUsers->Name = L"lbUsers";
-			this->lbUsers->Size = System::Drawing::Size(151, 341);
+			this->lbUsers->Size = System::Drawing::Size(151, 350);
 			this->lbUsers->TabIndex = 4;
 			// 
 			// ctxUser
@@ -441,7 +441,7 @@ namespace CorvusClient {
 			});
 			this->menuStrip1->Location = System::Drawing::Point(0, 0);
 			this->menuStrip1->Name = L"menuStrip1";
-			this->menuStrip1->Size = System::Drawing::Size(972, 24);
+			this->menuStrip1->Size = System::Drawing::Size(700, 24);
 			this->menuStrip1->TabIndex = 5;
 			this->menuStrip1->Text = L"menuStrip1";
 			// 
@@ -589,7 +589,7 @@ namespace CorvusClient {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(972, 488);
+			this->ClientSize = System::Drawing::Size(700, 456);
 			this->Controls->Add(this->lbUsers);
 			this->Controls->Add(this->txtMessage);
 			this->Controls->Add(this->statusStrip1);

@@ -68,7 +68,7 @@ namespace CorvusClient {
 			// btnOk
 			// 
 			this->btnOk->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnOk.Image")));
-			this->btnOk->Location = System::Drawing::Point(12, 49);
+			this->btnOk->Location = System::Drawing::Point(12, 38);
 			this->btnOk->Name = L"btnOk";
 			this->btnOk->Size = System::Drawing::Size(75, 23);
 			this->btnOk->TabIndex = 1;
@@ -81,7 +81,7 @@ namespace CorvusClient {
 			// btnCancel
 			// 
 			this->btnCancel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnCancel.Image")));
-			this->btnCancel->Location = System::Drawing::Point(93, 49);
+			this->btnCancel->Location = System::Drawing::Point(93, 38);
 			this->btnCancel->Name = L"btnCancel";
 			this->btnCancel->Size = System::Drawing::Size(75, 23);
 			this->btnCancel->TabIndex = 2;
@@ -95,7 +95,7 @@ namespace CorvusClient {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(405, 83);
+			this->ClientSize = System::Drawing::Size(405, 70);
 			this->Controls->Add(this->btnCancel);
 			this->Controls->Add(this->btnOk);
 			this->Controls->Add(this->txtInput);

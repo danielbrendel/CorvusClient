@@ -129,9 +129,9 @@ namespace CorvusClient {
 			// btnRefresh
 			// 
 			this->btnRefresh->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRefresh.Image")));
-			this->btnRefresh->Location = System::Drawing::Point(0, 229);
+			this->btnRefresh->Location = System::Drawing::Point(12, 232);
 			this->btnRefresh->Name = L"btnRefresh";
-			this->btnRefresh->Size = System::Drawing::Size(139, 41);
+			this->btnRefresh->Size = System::Drawing::Size(152, 39);
 			this->btnRefresh->TabIndex = 1;
 			this->btnRefresh->Text = L"Refresh";
 			this->btnRefresh->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -142,9 +142,9 @@ namespace CorvusClient {
 			// btnJoin
 			// 
 			this->btnJoin->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnJoin.Image")));
-			this->btnJoin->Location = System::Drawing::Point(610, 229);
+			this->btnJoin->Location = System::Drawing::Point(613, 231);
 			this->btnJoin->Name = L"btnJoin";
-			this->btnJoin->Size = System::Drawing::Size(104, 41);
+			this->btnJoin->Size = System::Drawing::Size(90, 38);
 			this->btnJoin->TabIndex = 2;
 			this->btnJoin->Text = L"Join";
 			this->btnJoin->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -154,15 +154,15 @@ namespace CorvusClient {
 			// 
 			// txtChannelName
 			// 
-			this->txtChannelName->Location = System::Drawing::Point(470, 229);
+			this->txtChannelName->Location = System::Drawing::Point(472, 228);
 			this->txtChannelName->Name = L"txtChannelName";
 			this->txtChannelName->Size = System::Drawing::Size(135, 20);
 			this->txtChannelName->TabIndex = 3;
 			// 
 			// txtPassword
 			// 
-			this->txtPassword->Location = System::Drawing::Point(469, 253);
-			this->txtPassword->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->txtPassword->Location = System::Drawing::Point(472, 253);
+			this->txtPassword->Margin = System::Windows::Forms::Padding(2);
 			this->txtPassword->Name = L"txtPassword";
 			this->txtPassword->Size = System::Drawing::Size(136, 20);
 			this->txtPassword->TabIndex = 4;
@@ -171,7 +171,7 @@ namespace CorvusClient {
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(420, 232);
+			this->label1->Location = System::Drawing::Point(412, 232);
 			this->label1->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(49, 13);
@@ -181,7 +181,7 @@ namespace CorvusClient {
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(412, 255);
+			this->label2->Location = System::Drawing::Point(412, 256);
 			this->label2->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(56, 13);

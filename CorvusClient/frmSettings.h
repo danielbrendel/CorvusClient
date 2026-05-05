@@ -66,6 +66,7 @@ namespace CorvusClient {
 	private: System::Windows::Forms::TextBox^ txtEmail;
 	private: System::Windows::Forms::GroupBox^ groupBox9;
 	private: System::Windows::Forms::TextBox^ txtQuitMessage;
+	private: System::Windows::Forms::Label^ label1;
 
 
 
@@ -108,6 +109,7 @@ namespace CorvusClient {
 			this->txtMSAddress = (gcnew System::Windows::Forms::TextBox());
 			this->btnSave = (gcnew System::Windows::Forms::Button());
 			this->btnClose = (gcnew System::Windows::Forms::Button());
+			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->tabControl1->SuspendLayout();
 			this->tabPage1->SuspendLayout();
 			this->groupBox9->SuspendLayout();
@@ -144,7 +146,7 @@ namespace CorvusClient {
 			this->tabPage1->Controls->Add(this->groupBox1);
 			this->tabPage1->Location = System::Drawing::Point(4, 22);
 			this->tabPage1->Name = L"tabPage1";
-			this->tabPage1->Padding = System::Windows::Forms::Padding(3, 3, 3, 3);
+			this->tabPage1->Padding = System::Windows::Forms::Padding(3);
 			this->tabPage1->Size = System::Drawing::Size(619, 284);
 			this->tabPage1->TabIndex = 0;
 			this->tabPage1->Text = L"User";
@@ -154,9 +156,9 @@ namespace CorvusClient {
 			// 
 			this->groupBox9->Controls->Add(this->txtQuitMessage);
 			this->groupBox9->Location = System::Drawing::Point(310, 125);
-			this->groupBox9->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox9->Margin = System::Windows::Forms::Padding(2);
 			this->groupBox9->Name = L"groupBox9";
-			this->groupBox9->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox9->Padding = System::Windows::Forms::Padding(2);
 			this->groupBox9->Size = System::Drawing::Size(301, 54);
 			this->groupBox9->TabIndex = 7;
 			this->groupBox9->TabStop = false;
@@ -165,7 +167,7 @@ namespace CorvusClient {
 			// txtQuitMessage
 			// 
 			this->txtQuitMessage->Location = System::Drawing::Point(9, 17);
-			this->txtQuitMessage->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->txtQuitMessage->Margin = System::Windows::Forms::Padding(2);
 			this->txtQuitMessage->Name = L"txtQuitMessage";
 			this->txtQuitMessage->Size = System::Drawing::Size(281, 20);
 			this->txtQuitMessage->TabIndex = 0;
@@ -174,9 +176,9 @@ namespace CorvusClient {
 			// 
 			this->groupBox8->Controls->Add(this->txtFullname);
 			this->groupBox8->Location = System::Drawing::Point(310, 6);
-			this->groupBox8->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox8->Margin = System::Windows::Forms::Padding(2);
 			this->groupBox8->Name = L"groupBox8";
-			this->groupBox8->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox8->Padding = System::Windows::Forms::Padding(2);
 			this->groupBox8->Size = System::Drawing::Size(301, 54);
 			this->groupBox8->TabIndex = 6;
 			this->groupBox8->TabStop = false;
@@ -185,7 +187,7 @@ namespace CorvusClient {
 			// txtFullname
 			// 
 			this->txtFullname->Location = System::Drawing::Point(9, 18);
-			this->txtFullname->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->txtFullname->Margin = System::Windows::Forms::Padding(2);
 			this->txtFullname->Name = L"txtFullname";
 			this->txtFullname->Size = System::Drawing::Size(281, 20);
 			this->txtFullname->TabIndex = 0;
@@ -194,9 +196,9 @@ namespace CorvusClient {
 			// 
 			this->groupBox7->Controls->Add(this->txtEmail);
 			this->groupBox7->Location = System::Drawing::Point(5, 125);
-			this->groupBox7->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox7->Margin = System::Windows::Forms::Padding(2);
 			this->groupBox7->Name = L"groupBox7";
-			this->groupBox7->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->groupBox7->Padding = System::Windows::Forms::Padding(2);
 			this->groupBox7->Size = System::Drawing::Size(298, 54);
 			this->groupBox7->TabIndex = 5;
 			this->groupBox7->TabStop = false;
@@ -205,7 +207,7 @@ namespace CorvusClient {
 			// txtEmail
 			// 
 			this->txtEmail->Location = System::Drawing::Point(7, 17);
-			this->txtEmail->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->txtEmail->Margin = System::Windows::Forms::Padding(2);
 			this->txtEmail->Name = L"txtEmail";
 			this->txtEmail->Size = System::Drawing::Size(281, 20);
 			this->txtEmail->TabIndex = 0;
@@ -294,7 +296,7 @@ namespace CorvusClient {
 			this->tabPage2->Controls->Add(this->groupBox4);
 			this->tabPage2->Location = System::Drawing::Point(4, 22);
 			this->tabPage2->Name = L"tabPage2";
-			this->tabPage2->Padding = System::Windows::Forms::Padding(3, 3, 3, 3);
+			this->tabPage2->Padding = System::Windows::Forms::Padding(3);
 			this->tabPage2->Size = System::Drawing::Size(619, 284);
 			this->tabPage2->TabIndex = 1;
 			this->tabPage2->Text = L"Masterserver";
@@ -337,9 +339,9 @@ namespace CorvusClient {
 			// btnSave
 			// 
 			this->btnSave->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnSave.Image")));
-			this->btnSave->Location = System::Drawing::Point(5, 318);
+			this->btnSave->Location = System::Drawing::Point(333, 317);
 			this->btnSave->Name = L"btnSave";
-			this->btnSave->Size = System::Drawing::Size(139, 39);
+			this->btnSave->Size = System::Drawing::Size(139, 34);
 			this->btnSave->TabIndex = 1;
 			this->btnSave->Text = L"Save";
 			this->btnSave->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -350,9 +352,9 @@ namespace CorvusClient {
 			// btnClose
 			// 
 			this->btnClose->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnClose.Image")));
-			this->btnClose->Location = System::Drawing::Point(150, 318);
+			this->btnClose->Location = System::Drawing::Point(478, 318);
 			this->btnClose->Name = L"btnClose";
-			this->btnClose->Size = System::Drawing::Size(148, 38);
+			this->btnClose->Size = System::Drawing::Size(148, 34);
 			this->btnClose->TabIndex = 2;
 			this->btnClose->Text = L"Close";
 			this->btnClose->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -360,11 +362,23 @@ namespace CorvusClient {
 			this->btnClose->UseVisualStyleBackColor = true;
 			this->btnClose->Click += gcnew System::EventHandler(this, &frmSettings::btnClose_Click);
 			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label1->Location = System::Drawing::Point(9, 328);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(190, 16);
+			this->label1->TabIndex = 3;
+			this->label1->Text = L"Adjust your client settings here.";
+			// 
 			// frmSettings
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(642, 364);
+			this->ClientSize = System::Drawing::Size(642, 361);
+			this->Controls->Add(this->label1);
 			this->Controls->Add(this->btnClose);
 			this->Controls->Add(this->btnSave);
 			this->Controls->Add(this->tabControl1);
@@ -395,6 +409,7 @@ namespace CorvusClient {
 			this->groupBox4->ResumeLayout(false);
 			this->groupBox4->PerformLayout();
 			this->ResumeLayout(false);
+			this->PerformLayout();
 
 		}
 #pragma endregion

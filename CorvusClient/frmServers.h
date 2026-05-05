@@ -56,6 +56,7 @@ namespace CorvusClient {
 
 
 	private: System::Windows::Forms::Timer^ tmrSocket;
+	private: System::Windows::Forms::Label^ label1;
 	private: System::ComponentModel::IContainer^ components;
 
 	private:
@@ -81,6 +82,7 @@ namespace CorvusClient {
 			this->btnRefresh = (gcnew System::Windows::Forms::Button());
 			this->btnConnect = (gcnew System::Windows::Forms::Button());
 			this->tmrSocket = (gcnew System::Windows::Forms::Timer(this->components));
+			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->SuspendLayout();
 			// 
 			// lvServers
@@ -120,9 +122,9 @@ namespace CorvusClient {
 			// btnRefresh
 			// 
 			this->btnRefresh->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRefresh.Image")));
-			this->btnRefresh->Location = System::Drawing::Point(0, 266);
+			this->btnRefresh->Location = System::Drawing::Point(463, 266);
 			this->btnRefresh->Name = L"btnRefresh";
-			this->btnRefresh->Size = System::Drawing::Size(146, 43);
+			this->btnRefresh->Size = System::Drawing::Size(130, 30);
 			this->btnRefresh->TabIndex = 1;
 			this->btnRefresh->Text = L"Refresh";
 			this->btnRefresh->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -133,9 +135,9 @@ namespace CorvusClient {
 			// btnConnect
 			// 
 			this->btnConnect->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnConnect.Image")));
-			this->btnConnect->Location = System::Drawing::Point(152, 266);
+			this->btnConnect->Location = System::Drawing::Point(599, 267);
 			this->btnConnect->Name = L"btnConnect";
-			this->btnConnect->Size = System::Drawing::Size(146, 43);
+			this->btnConnect->Size = System::Drawing::Size(130, 30);
 			this->btnConnect->TabIndex = 2;
 			this->btnConnect->Text = L"Connect";
 			this->btnConnect->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
@@ -149,11 +151,23 @@ namespace CorvusClient {
 			this->tmrSocket->Interval = 350;
 			this->tmrSocket->Tick += gcnew System::EventHandler(this, &frmServers::tmrSocket_Tick);
 			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label1->Location = System::Drawing::Point(12, 274);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(364, 16);
+			this->label1->TabIndex = 3;
+			this->label1->Text = L"Browse public chat servers via the configured master server.";
+			// 
 			// frmServers
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(741, 317);
+			this->ClientSize = System::Drawing::Size(741, 302);
+			this->Controls->Add(this->label1);
 			this->Controls->Add(this->btnConnect);
 			this->Controls->Add(this->btnRefresh);
 			this->Controls->Add(this->lvServers);
@@ -164,6 +178,7 @@ namespace CorvusClient {
 			this->Text = L"Serverbrowser";
 			this->Load += gcnew System::EventHandler(this, &frmServers::frmServers_Load);
 			this->ResumeLayout(false);
+			this->PerformLayout();
 
 		}
 #pragma endregion

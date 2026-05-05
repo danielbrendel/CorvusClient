@@ -23,6 +23,7 @@ namespace CorvusClient {
 	using namespace System::Net::Sockets;
 	using namespace msclr::interop;
 	using namespace System::IO;
+	using namespace System::Collections::Generic;
 
 	/// <summary>
 	/// Zusammenfassung für frmMain
@@ -62,7 +63,7 @@ namespace CorvusClient {
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton7;
 
 	private: System::Windows::Forms::ToolStripButton^ toolStripButton9;
-	private: System::Windows::Forms::RichTextBox^ rtbChat;
+	private: System::Windows::Forms::WebBrowser^ rtbChat;
 	private: System::Windows::Forms::StatusStrip^ statusStrip1;
 	private: System::Windows::Forms::ToolStripStatusLabel^ lblConnection;
 	private: System::Windows::Forms::TextBox^ txtMessage;
@@ -131,7 +132,7 @@ namespace CorvusClient {
 			this->toolStripSeparator3 = (gcnew System::Windows::Forms::ToolStripSeparator());
 			this->toolStripButton7 = (gcnew System::Windows::Forms::ToolStripButton());
 			this->toolStripButton11 = (gcnew System::Windows::Forms::ToolStripButton());
-			this->rtbChat = (gcnew System::Windows::Forms::RichTextBox());
+			this->rtbChat = (gcnew System::Windows::Forms::WebBrowser());
 			this->statusStrip1 = (gcnew System::Windows::Forms::StatusStrip());
 			this->lblConnection = (gcnew System::Windows::Forms::ToolStripStatusLabel());
 			this->txtMessage = (gcnew System::Windows::Forms::TextBox());
@@ -331,15 +332,12 @@ namespace CorvusClient {
 			// 
 			// rtbChat
 			// 
-			this->rtbChat->BackColor = System::Drawing::Color::White;
-			this->rtbChat->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->rtbChat->Location = System::Drawing::Point(0, 84);
 			this->rtbChat->Name = L"rtbChat";
-			this->rtbChat->ReadOnly = true;
+			this->rtbChat->Location = System::Drawing::Point(0, 84);
 			this->rtbChat->Size = System::Drawing::Size(826, 341);
 			this->rtbChat->TabIndex = 1;
-			this->rtbChat->Text = L"";
+			this->rtbChat->AllowNavigation = true;
+			this->rtbChat->Navigating += gcnew WebBrowserNavigatingEventHandler(this, &frmMain::rtbChat_Navigating);
 			// 
 			// statusStrip1
 			// 
@@ -640,6 +638,7 @@ namespace CorvusClient {
 	private: frmChannels^ channelBrowser;
 	private: bool bQuit = false;
 	private: System::String^ szQuitMessage = "";
+	private: Dictionary<System::String^, System::String^>^ dictEmoticons;
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -737,14 +736,67 @@ namespace CorvusClient {
 		this->banUserToolStripMenuItem->Enabled = true;
 	}
 
+	private: System::Void InitChatWindow() {
+		System::String^ html =
+			"<!DOCTYPE html><html><head><meta http-equiv='X-UA-Compatible' content='IE=edge'>"
+			"<style>"
+			"body { background-color: #ffffff; color: #000000; font-family: 'Segoe UI', sans-serif; font-size: 12pt; margin: 6px; word-wrap: break-word; }"
+			".msg { margin-bottom: 4px; }"
+			"img.emote { vertical-align: middle; }"
+			"</style></head><body></body></html>";
+
+		this->rtbChat->DocumentText = html;
+	}
+
+	private: String^ FormatUrlMatch(System::Text::RegularExpressions::Match^ m) {
+		String^ displayUrl = m->Value;
+		String^ hrefUrl = displayUrl;
+
+		if (hrefUrl->StartsWith("www.", StringComparison::OrdinalIgnoreCase)) {
+			hrefUrl = "https://" + hrefUrl;
+		}
+
+		return String::Format(
+			"<a href=\"{0}\" style=\"color: #4ea1ff; text-decoration: underline;\">{1}</a>",
+			hrefUrl,
+			displayUrl
+		);
+	}
+
 	private: System::Void WriteToChat(System::String^ szText, Color color) {
-		this->rtbChat->SelectionStart = this->rtbChat->TextLength;
-		this->rtbChat->SelectionLength = 0;
-		this->rtbChat->SelectionColor = color;
-		this->rtbChat->AppendText(szText + Environment::NewLine);
-		this->rtbChat->SelectionColor = this->rtbChat->ForeColor;
-		this->rtbChat->SelectionStart = this->rtbChat->Text->Length;
-		this->rtbChat->ScrollToCaret();
+		if (this->rtbChat->Document == nullptr || this->rtbChat->Document->Body == nullptr) {
+			return;
+		}
+
+		System::String^ safeText = System::Net::WebUtility::HtmlEncode(szText);
+		safeText = System::Text::RegularExpressions::Regex::Replace(safeText, R"((https?://[^\s<>"']+|www\.[^\s<>"']+))", gcnew System::Text::RegularExpressions::MatchEvaluator(this, &frmMain::FormatUrlMatch));
+
+		for each (KeyValuePair<System::String^, System::String^> kvp in this->dictEmoticons) {
+			String^ token = kvp.Key;
+
+			if (safeText->Contains(token)) {
+				String^ fileName = token->Trim(':') + ".gif";
+				String^ fullPath = Path::Combine(Directory::GetCurrentDirectory() + "\\emoticons", fileName);
+				String^ fileUri = (gcnew Uri(fullPath))->AbsoluteUri;
+
+				String^ imgTag = String::Format(
+					"<img src=\"{0}\" alt=\"{1}\" style=\"vertical-align: middle;\" />",
+					fileUri,
+					token
+				);
+
+				safeText = safeText->Replace(token, imgTag);
+			}
+		}
+
+		String^ hexColor = String::Format("#{0:X2}{1:X2}{2:X2}", color.R, color.G, color.B);
+		HtmlElement^ div = this->rtbChat->Document->CreateElement("div");
+		div->SetAttribute("className", "msg");
+		div->Style = "color: " + hexColor + ";";
+		div->InnerHtml = safeText;
+
+		this->rtbChat->Document->Body->AppendChild(div);
+		this->rtbChat->Document->Window->ScrollTo(0, this->rtbChat->Document->Body->ScrollRectangle.Height);
 	}
 
 	private: bool LoadSettings() {
@@ -829,6 +881,27 @@ namespace CorvusClient {
 		}
 	}
 
+	private: System::Void LoadEmoticons() {
+		this->dictEmoticons = gcnew Dictionary<String^, String^>();
+
+		array<String^>^ files = Directory::GetFiles(Directory::GetCurrentDirectory() + "\\emoticons", "*.gif");
+
+		for each (String ^ filePath in files) {
+			String^ token = ":" + Path::GetFileNameWithoutExtension(filePath) + ":";
+
+			if (!this->dictEmoticons->ContainsKey(token)) {
+				String^ fileUri = (gcnew Uri(filePath))->AbsoluteUri;
+				String^ imgTag = String::Format(
+					"<img src=\"{0}\" alt=\"{1}\" style=\"vertical-align: middle;\" />",
+					fileUri,
+					token
+				);
+
+				this->dictEmoticons->Add(token, imgTag);
+			}
+		}
+	}
+
 	private: System::Void frmMain_Load(System::Object^ sender, System::EventArgs^ e) {
 		this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &CorvusClient::frmMain::OnFormClosing);
 		this->Shown += gcnew EventHandler(this, &CorvusClient::frmMain::OnFormShown);
@@ -840,6 +913,9 @@ namespace CorvusClient {
 		this->LoadSettings();
 		this->LoadLastServ();
 
+		this->LoadEmoticons();
+		this->InitChatWindow();
+
 		this->ActiveControl = this->txtMessage;
 	}
 	private: System::Void OnFormShown(System::Object^ sender, System::EventArgs^ e) {
@@ -849,6 +925,22 @@ namespace CorvusClient {
 	}
 	private: System::Void CorvusClient::frmMain::OnFormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
 		this->SaveLastServ();
+	}
+	private: System::Void rtbChat_Navigating(System::Object^ sender, System::Windows::Forms::WebBrowserNavigatingEventArgs^ e) {
+		String^ url = e->Url->ToString();
+
+		if (url->StartsWith("http://", StringComparison::OrdinalIgnoreCase) ||
+			url->StartsWith("https://", StringComparison::OrdinalIgnoreCase)) {
+			e->Cancel = true;
+
+			try {
+				System::Diagnostics::ProcessStartInfo^ psi = gcnew System::Diagnostics::ProcessStartInfo(url);
+				psi->UseShellExecute = true;
+				System::Diagnostics::Process::Start(psi);
+			}
+			catch (Exception^) {
+			}
+		}
 	}
 	private: System::Void toolStripButton1_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmServers^ serverBrowser = gcnew frmServers();

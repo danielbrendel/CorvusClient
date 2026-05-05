@@ -1414,7 +1414,8 @@ namespace CorvusClient {
 			const char* cp1 = context->marshal_as<const char*>(this->szCurrentChan);
 			strcpy_s(chanmsg.szChannel, cp1);
 
-			const char* cp2 = context->marshal_as<const char*>(this->txtMessage->Text);
+			const array<wchar_t>^ newlineChars = { L'\r', L'\n' };
+			const char* cp2 = context->marshal_as<const char*>(this->txtMessage->Text->TrimStart(newlineChars));
 			strcpy_s(chanmsg.szMessage, cp2);
 
 			array<Byte>^ ar = gcnew array<Byte>(sizeof(chanmsg));

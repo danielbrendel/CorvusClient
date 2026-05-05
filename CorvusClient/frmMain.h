@@ -10,6 +10,7 @@
 #include "frmConnect.h"
 #include "frmPrivChat.h"
 #include "frmInputBox.h"
+#include "frmEmoticons.h"
 #include "structs.h"
 
 namespace CorvusClient {
@@ -100,6 +101,7 @@ namespace CorvusClient {
 	private: System::Windows::Forms::ToolStripMenuItem^ homepageToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripSeparator^ toolStripMenuItem2;
 	private: System::Windows::Forms::ToolStripSeparator^ toolStripMenuItem3;
+	private: System::Windows::Forms::Button^ btnEmoticons;
 	private: System::ComponentModel::IContainer^ components;
 
 	private:
@@ -164,6 +166,7 @@ namespace CorvusClient {
 			this->helpToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->aboutToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->homepageToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->btnEmoticons = (gcnew System::Windows::Forms::Button());
 			this->toolStrip1->SuspendLayout();
 			this->statusStrip1->SuspendLayout();
 			this->ctxUser->SuspendLayout();
@@ -362,7 +365,7 @@ namespace CorvusClient {
 			this->txtMessage->Location = System::Drawing::Point(0, 398);
 			this->txtMessage->Multiline = true;
 			this->txtMessage->Name = L"txtMessage";
-			this->txtMessage->Size = System::Drawing::Size(550, 36);
+			this->txtMessage->Size = System::Drawing::Size(517, 36);
 			this->txtMessage->TabIndex = 3;
 			// 
 			// lbUsers
@@ -585,11 +588,24 @@ namespace CorvusClient {
 			this->homepageToolStripMenuItem->Text = L"Homepage";
 			this->homepageToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::homepageToolStripMenuItem_Click);
 			// 
+			// btnEmoticons
+			// 
+			this->btnEmoticons->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
+			this->btnEmoticons->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnEmoticons->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnEmoticons.Image")));
+			this->btnEmoticons->Location = System::Drawing::Point(514, 398);
+			this->btnEmoticons->Name = L"btnEmoticons";
+			this->btnEmoticons->Size = System::Drawing::Size(36, 36);
+			this->btnEmoticons->TabIndex = 6;
+			this->btnEmoticons->UseVisualStyleBackColor = true;
+			this->btnEmoticons->Click += gcnew System::EventHandler(this, &frmMain::btnEmoticons_Click);
+			// 
 			// frmMain
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(700, 456);
+			this->Controls->Add(this->btnEmoticons);
 			this->Controls->Add(this->lbUsers);
 			this->Controls->Add(this->txtMessage);
 			this->Controls->Add(this->statusStrip1);
@@ -639,6 +655,7 @@ namespace CorvusClient {
 	private: bool bQuit = false;
 	private: System::String^ szQuitMessage = "";
 	private: Dictionary<System::String^, System::String^>^ dictEmoticons;
+	private: frmEmoticons^ emoticonPicker;
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -908,6 +925,7 @@ namespace CorvusClient {
 		this->txtMessage->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmMain::txtMessage_OnKeyPress);
 
 		this->channelBrowser = gcnew frmChannels();
+		this->emoticonPicker = gcnew frmEmoticons();
 
 		this->CenterToScreen();
 		this->LoadSettings();
@@ -1509,7 +1527,7 @@ namespace CorvusClient {
 		}
 	}
 	private: System::Void toolStripButton7_Click(System::Object^ sender, System::EventArgs^ e) {
-		MessageBox::Show("CorvusClient v0.1 by Daniel Brendel\nA test client for CorvusChat", "About", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		MessageBox::Show("CorvusClient v0.1 by Daniel Brendel\nA sample client for CorvusChat", "About", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 	private: System::Void chatToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (this->lbUsers->SelectedIndex == -1) {
@@ -1624,7 +1642,7 @@ namespace CorvusClient {
 		}
 	}
 	private: System::Void toolStripButton11_Click(System::Object^ sender, System::EventArgs^ e) {
-		System::Diagnostics::Process::Start("https://github.com/danielbrendel");
+		System::Diagnostics::Process::Start("https://github.com/danielbrendel/CorvusClient");
 	}
 	private: System::Void privateConversationToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->toolStripButton8_Click(sender, e);
@@ -1658,6 +1676,11 @@ namespace CorvusClient {
 	}
 	private: System::Void homepageToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->toolStripButton11_Click(sender, e);
+	}
+	private: System::Void btnEmoticons_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (this->emoticonPicker->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			this->txtMessage->Text += this->emoticonPicker->Emoticon + " ";
+		}
 	}
 };
 }

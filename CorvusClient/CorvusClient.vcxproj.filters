@@ -36,9 +36,12 @@
     <ClCompile Include="frmInputBox.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
+    <ClCompile Include="frmEmoticons.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-	<ClInclude Include="frmMain.h">
+    <ClInclude Include="frmMain.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="frmServers.h">
@@ -60,6 +63,9 @@
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="structs.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="frmEmoticons.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>

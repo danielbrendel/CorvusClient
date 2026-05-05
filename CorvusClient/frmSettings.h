@@ -384,6 +384,7 @@ namespace CorvusClient {
 			this->Controls->Add(this->tabControl1);
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"frmSettings";
+			this->ShowIcon = false;
 			this->Text = L"Settings";
 			this->Load += gcnew System::EventHandler(this, &frmSettings::frmSettings_Load);
 			this->tabControl1->ResumeLayout(false);

@@ -28,6 +28,7 @@
   <ItemGroup>
     <ClCompile Include="frmChannels.cpp" />
     <ClCompile Include="frmConnect.cpp" />
+    <ClCompile Include="frmEmoticons.cpp" />
     <ClCompile Include="frmInputBox.cpp" />
     <ClCompile Include="frmMain.cpp" />
     <ClCompile Include="frmPrivChat.cpp" />
@@ -35,7 +36,10 @@
     <ClCompile Include="frmSettings.cpp" />
   </ItemGroup>
   <ItemGroup>
-	<ClInclude Include="frmMain.h">
+    <ClInclude Include="frmEmoticons.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmMain.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmChannels.h">
@@ -59,7 +63,10 @@
     <ClInclude Include="structs.h" />
   </ItemGroup>
   <ItemGroup>
-	<EmbeddedResource Include="frmMain.resx">
+    <EmbeddedResource Include="frmEmoticons.resx">
+      <DependentUpon>frmEmoticons.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmChannels.resx">

@@ -209,6 +209,7 @@ namespace CorvusClient {
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->MaximizeBox = false;
 			this->Name = L"frmChannels";
+			this->ShowIcon = false;
 			this->Text = L"Channels";
 			this->Load += gcnew System::EventHandler(this, &frmChannels::frmChannels_Load);
 			this->ResumeLayout(false);

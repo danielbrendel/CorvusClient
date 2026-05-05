@@ -70,14 +70,12 @@ namespace CorvusClient {
 			this->SuspendLayout();
 			// 
 			// rtbChat
-			//
-			this->rtbChat->Name = L"rtbChat";
+			// 
 			this->rtbChat->Location = System::Drawing::Point(0, -2);
 			this->rtbChat->Margin = System::Windows::Forms::Padding(2);
+			this->rtbChat->Name = L"rtbChat";
 			this->rtbChat->Size = System::Drawing::Size(505, 268);
 			this->rtbChat->TabIndex = 0;
-			this->rtbChat->AllowNavigation = true;
-			this->rtbChat->Navigating += gcnew WebBrowserNavigatingEventHandler(this, &frmPrivChat::rtbChat_Navigating);
 			// 
 			// txtInput
 			// 
@@ -103,6 +101,7 @@ namespace CorvusClient {
 			this->Margin = System::Windows::Forms::Padding(2);
 			this->MaximizeBox = false;
 			this->Name = L"frmPrivChat";
+			this->ShowIcon = false;
 			this->Text = L"frmPrivChat";
 			this->Load += gcnew System::EventHandler(this, &frmPrivChat::frmPrivChat_Load);
 			this->ResumeLayout(false);

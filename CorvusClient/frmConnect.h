@@ -141,6 +141,7 @@ namespace CorvusClient {
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->MaximizeBox = false;
 			this->Name = L"frmConnect";
+			this->ShowIcon = false;
 			this->Text = L"Connect to server";
 			this->Load += gcnew System::EventHandler(this, &frmConnect::frmConnect_Load);
 			this->groupBox1->ResumeLayout(false);

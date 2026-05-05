@@ -213,7 +213,7 @@ namespace CorvusClient {
 	}
 
 	public: System::Void MessageReceived(System::String^ szMessage) {
-		this->WriteToChat("(" + this->Username + ") " + szMessage, Color::Black);
+		this->WriteToChat("[" + DateTime::Now.ToString("HH:mm:ss") + "] " + this->Username + ": " + szMessage, Color::Black);
 	}
 
 	private: System::Void frmPrivChat_Load(System::Object^ sender, System::EventArgs^ e) {
@@ -264,7 +264,7 @@ namespace CorvusClient {
 
 			this->oClient->GetStream()->Write(ar, 0, ar->Length);
 
-			this->WriteToChat("(" + this->Loginname + ") " + this->txtInput->Text, Color::Gray);
+			this->WriteToChat("[" + DateTime::Now.ToString("HH:mm:ss") + "] " + this->Loginname + ": " + this->txtInput->Text, Color::Gray);
 
 			this->txtInput->Text = "";
 		}

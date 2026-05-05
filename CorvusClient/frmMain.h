@@ -26,7 +26,7 @@ namespace CorvusClient {
 	using namespace System::Collections::Generic;
 
 	/// <summary>
-	/// Zusammenfassung für frmMain
+	/// Zusammenfassung fï¿½r frmMain
 	/// </summary>
 	public ref class frmMain : public System::Windows::Forms::Form
 	{
@@ -35,7 +35,7 @@ namespace CorvusClient {
 		{
 			InitializeComponent();
 			//
-			//TODO: Konstruktorcode hier hinzufügen.
+			//TODO: Konstruktorcode hier hinzufï¿½gen.
 			//
 		}
 
@@ -110,8 +110,8 @@ namespace CorvusClient {
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Erforderliche Methode für die Designerunterstützung.
-		/// Der Inhalt der Methode darf nicht mit dem Code-Editor geändert werden.
+		/// Erforderliche Methode fï¿½r die Designerunterstï¿½tzung.
+		/// Der Inhalt der Methode darf nicht mit dem Code-Editor geï¿½ndert werden.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -332,8 +332,8 @@ namespace CorvusClient {
 			// 
 			// rtbChat
 			// 
-			this->rtbChat->Name = L"rtbChat";
 			this->rtbChat->Location = System::Drawing::Point(0, 84);
+			this->rtbChat->Name = L"rtbChat";
 			this->rtbChat->Size = System::Drawing::Size(826, 341);
 			this->rtbChat->TabIndex = 1;
 			this->rtbChat->AllowNavigation = true;
@@ -369,12 +369,12 @@ namespace CorvusClient {
 			// 
 			this->lbUsers->BackColor = System::Drawing::Color::White;
 			this->lbUsers->ContextMenuStrip = this->ctxUser;
-			this->lbUsers->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->lbUsers->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lbUsers->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lbUsers->ForeColor = System::Drawing::SystemColors::ControlText;
 			this->lbUsers->FormattingEnabled = true;
 			this->lbUsers->IntegralHeight = false;
-			this->lbUsers->ItemHeight = 19;
+			this->lbUsers->ItemHeight = 21;
 			this->lbUsers->Location = System::Drawing::Point(821, 84);
 			this->lbUsers->Name = L"lbUsers";
 			this->lbUsers->Size = System::Drawing::Size(151, 341);
@@ -1234,7 +1234,7 @@ namespace CorvusClient {
 				System::String^ szMessage = gcnew System::String(ptr3);
 
 				if (szChannel == this->szCurrentChan) {
-					this->WriteToChat("(" + szSender + ") " + szMessage, Color::Green);
+					this->WriteToChat("[" + DateTime::Now.ToString("HH:mm:ss") + "] " + szSender + ": " + szMessage, Color::Green);
 				}
 			}
 			else if (data[0] == 0x11) {
@@ -1312,7 +1312,7 @@ namespace CorvusClient {
 
 				System::String^ szMessage = gcnew System::String(ptr1);
 
-				this->WriteToChat("** (Server Notice) " + szMessage + " **", Color::FromArgb(241, 115, 255));
+				this->WriteToChat("** [Server Notice] " + szMessage + " **", Color::FromArgb(241, 115, 255));
 			}
 			else if (data[0] == 0x0E) {
 				pin_ptr<System::Byte> pinPtrArray = &data[5];

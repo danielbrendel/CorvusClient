@@ -5,6 +5,7 @@
 #include <msclr\marshal.h>
 #include <msclr\marshal_cppstd.h>
 #include "structs.h"
+#include "frmEmoticons.h"
 
 namespace CorvusClient {
 
@@ -48,6 +49,8 @@ namespace CorvusClient {
 	protected:
 
 	private: System::Windows::Forms::TextBox^ txtInput;
+	private: System::Windows::Forms::Button^ btnEmoticons;
+
 	protected:
 
 
@@ -67,6 +70,7 @@ namespace CorvusClient {
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmPrivChat::typeid));
 			this->rtbChat = (gcnew System::Windows::Forms::WebBrowser());
 			this->txtInput = (gcnew System::Windows::Forms::TextBox());
+			this->btnEmoticons = (gcnew System::Windows::Forms::Button());
 			this->SuspendLayout();
 			// 
 			// rtbChat
@@ -74,7 +78,7 @@ namespace CorvusClient {
 			this->rtbChat->Location = System::Drawing::Point(0, -2);
 			this->rtbChat->Margin = System::Windows::Forms::Padding(2);
 			this->rtbChat->Name = L"rtbChat";
-			this->rtbChat->Size = System::Drawing::Size(505, 268);
+			this->rtbChat->Size = System::Drawing::Size(505, 258);
 			this->rtbChat->TabIndex = 0;
 			// 
 			// txtInput
@@ -82,18 +86,31 @@ namespace CorvusClient {
 			this->txtInput->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->txtInput->Font = (gcnew System::Drawing::Font(L"DejaVu Sans Mono", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtInput->Location = System::Drawing::Point(0, 260);
+			this->txtInput->Location = System::Drawing::Point(0, 258);
 			this->txtInput->Margin = System::Windows::Forms::Padding(2);
 			this->txtInput->Multiline = true;
 			this->txtInput->Name = L"txtInput";
-			this->txtInput->Size = System::Drawing::Size(505, 35);
+			this->txtInput->Size = System::Drawing::Size(469, 36);
 			this->txtInput->TabIndex = 1;
+			// 
+			// btnEmoticons
+			// 
+			this->btnEmoticons->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
+			this->btnEmoticons->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnEmoticons->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnEmoticons.Image")));
+			this->btnEmoticons->Location = System::Drawing::Point(469, 258);
+			this->btnEmoticons->Name = L"btnEmoticons";
+			this->btnEmoticons->Size = System::Drawing::Size(36, 36);
+			this->btnEmoticons->TabIndex = 2;
+			this->btnEmoticons->UseVisualStyleBackColor = true;
+			this->btnEmoticons->Click += gcnew System::EventHandler(this, &frmPrivChat::btnEmoticons_Click);
 			// 
 			// frmPrivChat
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(505, 295);
+			this->ClientSize = System::Drawing::Size(505, 294);
+			this->Controls->Add(this->btnEmoticons);
 			this->Controls->Add(this->txtInput);
 			this->Controls->Add(this->rtbChat);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
@@ -115,6 +132,7 @@ namespace CorvusClient {
 	private: Dictionary<System::String^, System::String^>^ dictEmoticons;
 	private: bool browserReady = false;
 	private: System::Collections::Generic::List<System::Tuple<System::String^, System::Drawing::Color>^>^ pendingMessages = gcnew System::Collections::Generic::List<System::Tuple<System::String^, System::Drawing::Color>^>();;
+	private: frmEmoticons^ emoticonPicker;
 
 	private: System::Void InitChatWindow() {
 		System::String^ html =
@@ -221,6 +239,9 @@ namespace CorvusClient {
 	private: System::Void frmPrivChat_Load(System::Object^ sender, System::EventArgs^ e) {
 		this->txtInput->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmPrivChat::txtInput_OnKeyPress);
 		this->rtbChat->DocumentCompleted += gcnew System::Windows::Forms::WebBrowserDocumentCompletedEventHandler(this, &frmPrivChat::rtbChat_DocumentCompleted);
+		this->rtbChat->Navigating += gcnew WebBrowserNavigatingEventHandler(this, &frmPrivChat::rtbChat_Navigating);
+
+		this->emoticonPicker = gcnew frmEmoticons();
 
 		this->LoadEmoticons();
 		this->InitChatWindow();
@@ -279,6 +300,11 @@ namespace CorvusClient {
 			this->WriteToChat("[" + DateTime::Now.ToString("HH:mm:ss") + "] " + this->Loginname + ": " + this->txtInput->Text, Color::Gray);
 
 			this->txtInput->Text = "";
+		}
+	}
+	private: System::Void btnEmoticons_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (this->emoticonPicker->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			this->txtInput->Text += this->emoticonPicker->Emoticon + " ";
 		}
 	}
 };

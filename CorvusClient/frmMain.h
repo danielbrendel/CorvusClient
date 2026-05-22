@@ -1286,6 +1286,15 @@ namespace CorvusClient {
 				System::String^ szUsername = gcnew System::String(ptr1);
 				System::String^ szChannel = gcnew System::String(ptr2);
 
+				if (szChannel == this->szCurrentChan) {
+					for (int i = 0; i < this->lbUsers->Items->Count; i++) {
+						if (this->lbUsers->Items[i]->ToString() == szUsername) {
+							this->lbUsers->Items->RemoveAt(i);
+							break;
+						}
+					}
+				}
+
 				this->WriteToChat(szUsername + " has left " + szChannel, Color::Black);
 			}
 			else if (data[0] == 0x0C) {
@@ -1351,6 +1360,13 @@ namespace CorvusClient {
 				memcpy_s(ptr1, sizeof(ptr1), pinPtrArray, sizeof(ptr1));
 
 				System::String^ szUsername = gcnew System::String(ptr1);
+
+				for (int i = 0; i < this->lbUsers->Items->Count; i++) {
+					if (this->lbUsers->Items[i]->ToString() == szUsername) {
+						this->lbUsers->Items->RemoveAt(i);
+						break;
+					}
+				}
 
 				this->WriteToChat("** " + szUsername + " has left the server **", Color::Gray);
 			}

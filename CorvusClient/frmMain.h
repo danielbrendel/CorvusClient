@@ -1448,8 +1448,7 @@ namespace CorvusClient {
 			const char* cp1 = context->marshal_as<const char*>(this->szCurrentChan);
 			strcpy_s(chanmsg.szChannel, cp1);
 
-			const array<wchar_t>^ newlineChars = { L'\r', L'\n' };
-			const char* cp2 = context->marshal_as<const char*>(this->txtMessage->Text->TrimStart(newlineChars));
+			const char* cp2 = context->marshal_as<const char*>(this->txtMessage->Text);
 			strcpy_s(chanmsg.szMessage, cp2);
 
 			array<Byte>^ ar = gcnew array<Byte>(sizeof(chanmsg));
@@ -1459,6 +1458,7 @@ namespace CorvusClient {
 			this->tcpClient->GetStream()->Write(ar, 0, ar->Length);
 
 			this->txtMessage->Text = "";
+			e->Handled = true;
 		}
 	}
 	private: System::Void toolStripButton4_Click(System::Object^ sender, System::EventArgs^ e) {

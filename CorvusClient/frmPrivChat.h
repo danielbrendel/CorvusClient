@@ -300,6 +300,7 @@ namespace CorvusClient {
 			this->WriteToChat("[" + DateTime::Now.ToString("HH:mm:ss") + "] " + this->Loginname + ": " + this->txtInput->Text, Color::Gray);
 
 			this->txtInput->Text = "";
+			e->Handled = true;
 		}
 	}
 	private: System::Void btnEmoticons_Click(System::Object^ sender, System::EventArgs^ e) {

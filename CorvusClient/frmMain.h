@@ -1305,7 +1305,7 @@ namespace CorvusClient {
 				System::String^ szMessage = gcnew System::String(ptr2);
 
 				for each (auto form in OwnedForms) {
-					if (form->Name == this->lbUsers->Items[this->lbUsers->SelectedIndex]) {
+					if (form->Name == szSender) {
 						((frmPrivChat^)form)->MessageReceived(szMessage);
 						form->Activate();
 						return;
@@ -1314,9 +1314,9 @@ namespace CorvusClient {
 
 				frmPrivChat^ chat = gcnew frmPrivChat();
 				chat->Owner = this;
-				chat->Name = (System::String^)this->lbUsers->Items[this->lbUsers->SelectedIndex];
+				chat->Name = szSender;
 				chat->SetLoginName(this->szUsername);
-				chat->SetUserName((System::String^)this->lbUsers->Items[this->lbUsers->SelectedIndex]);
+				chat->SetUserName(szSender);
 				chat->SetSocketClient(this->tcpClient);
 				chat->MessageReceived(szMessage);
 				chat->Show(this);

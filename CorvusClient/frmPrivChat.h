@@ -113,6 +113,8 @@ namespace CorvusClient {
 	public: System::String^ Loginname = "";
 	private: TcpClient^ oClient = nullptr;
 	private: Dictionary<System::String^, System::String^>^ dictEmoticons;
+	private: bool browserReady = false;
+	private: System::Collections::Generic::List<System::Tuple<System::String^, System::Drawing::Color>^>^ pendingMessages = gcnew System::Collections::Generic::List<System::Tuple<System::String^, System::Drawing::Color>^>();;
 
 	private: System::Void InitChatWindow() {
 		System::String^ html =
@@ -142,7 +144,8 @@ namespace CorvusClient {
 	}
 
 	private: System::Void WriteToChat(System::String^ szText, Color color) {
-		if (this->rtbChat->Document == nullptr || this->rtbChat->Document->Body == nullptr) {
+		if (!this->browserReady || this->rtbChat->Document == nullptr || this->rtbChat->Document->Body == nullptr) {
+			this->pendingMessages->Add(gcnew System::Tuple<System::String^, System::Drawing::Color>(szText, color));
 			return;
 		}
 
@@ -217,11 +220,21 @@ namespace CorvusClient {
 
 	private: System::Void frmPrivChat_Load(System::Object^ sender, System::EventArgs^ e) {
 		this->txtInput->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmPrivChat::txtInput_OnKeyPress);
+		this->rtbChat->DocumentCompleted += gcnew System::Windows::Forms::WebBrowserDocumentCompletedEventHandler(this, &frmPrivChat::rtbChat_DocumentCompleted);
 
 		this->LoadEmoticons();
 		this->InitChatWindow();
 
 		this->CenterToScreen();
+	}
+	private: System::Void rtbChat_DocumentCompleted(System::Object^ sender, System::Windows::Forms::WebBrowserDocumentCompletedEventArgs^ e) {
+		this->browserReady = true;
+
+		for each (auto msg in this->pendingMessages) {
+			this->WriteToChat(msg->Item1, msg->Item2);
+		}
+
+		this->pendingMessages->Clear();
 	}
 	private: System::Void rtbChat_Navigating(System::Object^ sender, System::Windows::Forms::WebBrowserNavigatingEventArgs^ e) {
 		String^ url = e->Url->ToString();

@@ -1110,7 +1110,7 @@ namespace CorvusClient {
 			else if (data[0] == 0x03) {
 				pong_s pong;
 				memset(&pong, 0x00, sizeof(pong));
-				pong.id = 0x03;
+				pong.id = 0x02;
 				pong.pong = data[1];
 
 				array<Byte>^ ar = gcnew array<Byte>(sizeof(pong_s));

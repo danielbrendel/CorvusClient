@@ -1105,7 +1105,7 @@ namespace CorvusClient {
 					this->WriteToChat("You are now recognized as admin", Color::FromArgb(0, 125, 250));
 				}
 
-				this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **", Color::FromArgb(0, 125, 250));
+				//this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **", Color::FromArgb(0, 125, 250));
 			}
 			else if (data[0] == 0x03) {
 				pong_s pong;
@@ -1384,17 +1384,17 @@ namespace CorvusClient {
 				System::String^ szEmail = gcnew System::String(clinfo.szEmail);
 				System::String^ szCountry = gcnew System::String(clinfo.szCountry);
 
-				this->WriteToChat("// Who-Is information for " + szName, Color::Black);
-				this->WriteToChat("Client-ID: " + clinfo.clId.ToString(), Color::Black);
-				this->WriteToChat("Clan-Tag: " + szClanTag, Color::Black);
-				this->WriteToChat("Client: " + szClient, Color::Black);
-				this->WriteToChat("Fullname: " + szFullname, Color::Black);
-				this->WriteToChat("E-Mail: " + szEmail, Color::Black);
-				this->WriteToChat("Country: " + szCountry, Color::Black);
-				this->WriteToChat("Is-Bot: " + clinfo.bIsBot.ToString(), Color::Black);
-				this->WriteToChat("Is-Admin: " + clinfo.bIsAdmin.ToString(), Color::Black);
-				this->WriteToChat("Address: " + clinfo.ucaAddress[0].ToString() + "." + clinfo.ucaAddress[1].ToString() + "." + clinfo.ucaAddress[2].ToString() + "." + clinfo.ucaAddress[3].ToString(), Color::Black);
-				this->WriteToChat("// End of Whoi-Is information", Color::Black);
+				this->WriteToChat(">> Who-Is information for " + szName, Color::Black);
+				this->WriteToChat(">> Client-ID: " + clinfo.clId.ToString(), Color::Black);
+				this->WriteToChat(">> Clan-Tag: " + szClanTag, Color::Black);
+				this->WriteToChat(">> Client: " + szClient, Color::Black);
+				this->WriteToChat(">> Fullname: " + szFullname, Color::Black);
+				this->WriteToChat(">> E-Mail: " + szEmail, Color::Black);
+				this->WriteToChat(">> Country: " + szCountry, Color::Black);
+				this->WriteToChat(">> Is-Bot: " + clinfo.bIsBot.ToString(), Color::Black);
+				this->WriteToChat(">> Is-Admin: " + clinfo.bIsAdmin.ToString(), Color::Black);
+				this->WriteToChat(">> Address: " + clinfo.ucaAddress[0].ToString() + "." + clinfo.ucaAddress[1].ToString() + "." + clinfo.ucaAddress[2].ToString() + "." + clinfo.ucaAddress[3].ToString(), Color::Black);
+				this->WriteToChat(">> End of Whoi-Is information", Color::Black);
 			}
 			else if (data[0] == 0x07) {
 				this->channelBrowser->SetChannelAmount(BitConverter::ToInt32(data, 1));

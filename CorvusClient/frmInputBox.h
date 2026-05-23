@@ -112,6 +112,7 @@ namespace CorvusClient {
 		}
 #pragma endregion
 	public: System::String^ InputText = "";
+	public: bool Password = false;
 
 	private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->InputText = "";
@@ -124,7 +125,11 @@ namespace CorvusClient {
 		this->Close();
 	}
 	private: System::Void frmInputBox_Load(System::Object^ sender, System::EventArgs^ e) {
+		this->Shown += gcnew EventHandler(this, &CorvusClient::frmInputBox::OnFormShown);
 		this->CenterToScreen();
+	}
+	private: System::Void OnFormShown(System::Object^ sender, System::EventArgs^ e) {
+		this->txtInput->UseSystemPasswordChar = this->Password;
 	}
 };
 }

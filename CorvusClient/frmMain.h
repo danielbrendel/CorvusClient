@@ -102,6 +102,7 @@ namespace CorvusClient {
 	private: System::Windows::Forms::ToolStripSeparator^ toolStripMenuItem2;
 	private: System::Windows::Forms::ToolStripSeparator^ toolStripMenuItem3;
 	private: System::Windows::Forms::Button^ btnEmoticons;
+	private: System::Windows::Forms::Timer^ tmrReconnect;
 	private: System::ComponentModel::IContainer^ components;
 
 	private:
@@ -167,6 +168,7 @@ namespace CorvusClient {
 			this->aboutToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->homepageToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->btnEmoticons = (gcnew System::Windows::Forms::Button());
+			this->tmrReconnect = (gcnew System::Windows::Forms::Timer(this->components));
 			this->toolStrip1->SuspendLayout();
 			this->statusStrip1->SuspendLayout();
 			this->ctxUser->SuspendLayout();
@@ -339,8 +341,6 @@ namespace CorvusClient {
 			this->rtbChat->Name = L"rtbChat";
 			this->rtbChat->Size = System::Drawing::Size(550, 315);
 			this->rtbChat->TabIndex = 1;
-			this->rtbChat->AllowNavigation = true;
-			this->rtbChat->Navigating += gcnew WebBrowserNavigatingEventHandler(this, &frmMain::rtbChat_Navigating);
 			// 
 			// statusStrip1
 			// 
@@ -433,7 +433,7 @@ namespace CorvusClient {
 			// 
 			// tmrPing
 			// 
-			this->tmrPing->Interval = 12000;
+			this->tmrPing->Interval = 10000;
 			this->tmrPing->Tick += gcnew System::EventHandler(this, &frmMain::tmrPing_Tick);
 			// 
 			// menuStrip1
@@ -600,6 +600,11 @@ namespace CorvusClient {
 			this->btnEmoticons->UseVisualStyleBackColor = true;
 			this->btnEmoticons->Click += gcnew System::EventHandler(this, &frmMain::btnEmoticons_Click);
 			// 
+			// tmrReconnect
+			// 
+			this->tmrReconnect->Interval = 2000;
+			this->tmrReconnect->Tick += gcnew System::EventHandler(this, &frmMain::tmrReconnect_Tick);
+			// 
 			// frmMain
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -656,6 +661,7 @@ namespace CorvusClient {
 	private: System::String^ szQuitMessage = "";
 	private: Dictionary<System::String^, System::String^>^ dictEmoticons;
 	private: frmEmoticons^ emoticonPicker;
+	private: bool setTemporaryUsername = false;
 
 	public: bool ConnectTo(System::String^ szAddress) {
 		if (this->tcpClient == nullptr) {
@@ -923,6 +929,9 @@ namespace CorvusClient {
 		this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &CorvusClient::frmMain::OnFormClosing);
 		this->Shown += gcnew EventHandler(this, &CorvusClient::frmMain::OnFormShown);
 		this->txtMessage->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &CorvusClient::frmMain::txtMessage_OnKeyPress);
+		this->rtbChat->Navigating += gcnew WebBrowserNavigatingEventHandler(this, &frmMain::rtbChat_Navigating);
+
+		this->rtbChat->AllowNavigation = true;
 
 		this->channelBrowser = gcnew frmChannels();
 		this->emoticonPicker = gcnew frmEmoticons();
@@ -1099,13 +1108,19 @@ namespace CorvusClient {
 				if ((e1 == 0) && (e2 != 0)) {
 					this->WriteToChat("Failed to login to server", Color::Red);
 					this->Disconnect();
+
+					this->WriteToChat("Attempting to reconnect...", Color::Black);
+					this->setTemporaryUsername = true;
+					this->tmrReconnect->Enabled = true;
 				}
 				else if ((e1 == 11) && (e2 == 0)) {
 					this->OnAdminAuth();
 					this->WriteToChat("You are now recognized as admin", Color::FromArgb(0, 125, 250));
 				}
 
-				//this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **", Color::FromArgb(0, 125, 250));
+				if (e1 != 0 && e2 != 0) {
+					this->WriteToChat("** Operation Status: " + e1.ToString() + ":" + e2.ToString() + " **", Color::FromArgb(0, 125, 250));
+				}
 			}
 			else if (data[0] == 0x03) {
 				pong_s pong;
@@ -1464,6 +1479,7 @@ namespace CorvusClient {
 	private: System::Void toolStripButton4_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmInputBox^ inputBox = gcnew frmInputBox();
 		inputBox->Text = "Enter Password";
+		inputBox->Password = true;
 		if (inputBox->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 			auth_s auth;
 			memset(&auth, 0x00, sizeof(auth));
@@ -1534,6 +1550,12 @@ namespace CorvusClient {
 		if (this->iPingCounter >= 10) {
 			this->WriteToChat("Connection to server timed out", Color::Red);
 			this->Disconnect();
+
+			this->WriteToChat("Attempting to reconnect...", Color::Black);
+			this->setTemporaryUsername = false;
+			this->tmrReconnect->Enabled = true;
+
+			this->iPingCounter = 0;
 		}
 
 		if (this->bQuit) {
@@ -1697,6 +1719,15 @@ namespace CorvusClient {
 		if (this->emoticonPicker->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 			this->txtMessage->Text += this->emoticonPicker->Emoticon + " ";
 		}
+	}
+	private: System::Void tmrReconnect_Tick(System::Object^ sender, System::EventArgs^ e) {
+		if (this->setTemporaryUsername) {
+			this->szUsername = this->szUsername + (gcnew Random(Guid::NewGuid().GetHashCode()))->Next(0, 100000).ToString("D5");
+			this->setTemporaryUsername = false;
+		}
+
+		this->tmrReconnect->Enabled = false;
+		this->ConnectTo(this->szLastServer);
 	}
 };
 }
